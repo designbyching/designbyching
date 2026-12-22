@@ -19,7 +19,7 @@
 
   const preloadedFiles = new Set();
 
-  const stageEl = document.getElementById("logo-specimen-stage");
+  const stageEl = document.getElementById("logo-brand-marks-stage");
   const toolbarEl =
     document.getElementById("logo-index-toolbar") ||
     document.getElementById("logo-index-header");
@@ -632,6 +632,6 @@
     })
     .catch(function () {
       document.getElementById("logo-index-loading").textContent =
-        "Unable to load logo index.";
+        "Unable to load brand marks.";
     });
 })();
