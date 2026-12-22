@@ -21,11 +21,25 @@
     />
     <meta property="og:url" content="https://www.designbyching.com/logos" />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://www.designbyching.com/assets/logo-index/dbc-brand-marks-cover.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="835" />
+    <meta
+      property="og:image:alt"
+      content="Design by Ching — Brand Marks"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Brand Marks — Design by Ching" />
     <meta
       name="twitter:description"
       content="A Swiss specimen index of selected brand marks from Design by Ching."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.designbyching.com/assets/logo-index/dbc-brand-marks-cover.jpg"
     />
     <meta
       http-equiv="Content-Security-Policy"
@@ -35,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
     <link rel="stylesheet" href="logo-index.css?v=6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -184,73 +198,43 @@
       ></nav>
     </div>
 
-    <footer class="footer">
+        <footer class="footer" aria-label="Footer">
       <div class="container footer-container">
-        <div class="footer-brand">
-          <a
-            href="index.html"
-            class="nav-logo"
-            aria-label="Design by Ching Home"
-          >
-            <img
-              src="assets/logo/dbc-logo.svg"
-              alt="Design by Ching Logo"
-              class="footer-logo-img"
-              loading="lazy"
-            />
-          </a>
-          <p class="small-text footer-copyright">DBC | © 2025</p>
-          <a href="#top" class="back-to-top small-text">
-            BACK TO TOP
-            <span
-              aria-hidden="true"
-              class="top-arrow"
-              style="font-size: 1.2em; margin-left: 0.3em"
-              >&#8593;</span
-            >
-          </a>
-        </div>
-        <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-logo">
+            <a href="/index.html" class="footer-logo-link" aria-label="Design by Ching Home">
+              <img
+                src="/assets/logo/dbc-logo.svg"
+                alt="Design by Ching"
+                class="footer-logo-img"
+                loading="lazy"
+              />
+            </a>
+            <p class="footer-descriptor">Brand Identity &amp; Logo Studio — Sydney</p>
+            <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
+          </div>
           <div class="footer-column">
             <h3 class="footer-title">Explore</h3>
             <ul>
-              <li><a href="about.html" class="footer-link">About Us</a></li>
-              <li>
-                <a href="portfolio.html" class="footer-link">Portfolio</a>
-              </li>
-              <li><a href="services.html" class="footer-link">Services</a></li>
+              <li><a href="/about.html" class="footer-link">About</a></li>
+              <li><a href="/portfolio.html" class="footer-link">Portfolio</a></li>
+              <li><a href="/logos" class="footer-link">Brand Marks</a></li>
+              <li><a href="/services.html" class="footer-link">Services</a></li>
             </ul>
           </div>
           <div class="footer-column">
             <h3 class="footer-title">Connect</h3>
             <ul>
-              <li><a href="contact.html" class="footer-link">Contact Us</a></li>
-              <li>
-                <a href="testimonials.html" class="footer-link">Testimonials</a>
-              </li>
-              <li><a href="blog.html" class="footer-link">Blog</a></li>
+              <li><a href="/testimonials.html" class="footer-link">Testimonials</a></li>
+              <li><a href="/blog.html" class="footer-link">Blog</a></li>
+              <li><a href="/project-brief.html" class="footer-link">Start a Project</a></li>
+              <li><a href="/contact.html" class="footer-link">Contact</a></li>
             </ul>
           </div>
-          <div class="footer-column">
-            <h3 class="footer-title">Resources</h3>
-            <ul>
-              <li><a href="faqs.html" class="footer-link">FAQs</a></li>
-              <li><a href="blog.html#guides" class="footer-link">Guides</a></li>
-              <li>
-                <a href="contact.html#support" class="footer-link">Support</a>
-              </li>
-              <li>
-                <a href="privacy-policy.html" class="footer-link"
-                  >Privacy Policy</a
-                >
-              </li>
-              <li>
-                <a href="terms-conditions.html" class="footer-link"
-                  >Terms & Condition</a
-                >
-              </li>
-            </ul>
-          </div>
+        </div>
+        <div class="footer-meta">
+          <p class="footer-meta-copy">© 2026 DESIGN BY CHING</p>
+          <p class="footer-meta-location">SYDNEY, AUSTRALIA</p>
         </div>
       </div>
     </footer>

@@ -40,7 +40,7 @@
       href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
 
     <!-- Favicons - 2026 clean setup -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -458,82 +458,18 @@
               class="card grid-item grid-item-direct"
               aria-label="View Brand Marks logo specimen"
             >
-              <div class="brand-marks-thumb project-image" aria-hidden="true">
-                <div class="brand-marks-thumb__grid">
-                  <div class="brand-marks-thumb__cell">
-                    <img
-                      class="bm-thumb-day"
-                      src="assets/logo-index/logos/01/original.svg"
-                      alt=""
-                    />
-                    <img
-                      class="bm-thumb-night"
-                      src="assets/logo-index/logos/01/white-on-black.svg"
-                      alt=""
-                    />
-                  </div>
-                  <div class="brand-marks-thumb__cell">
-                    <img
-                      class="bm-thumb-day"
-                      src="assets/logo-index/logos/03/original.svg"
-                      alt=""
-                    />
-                    <img
-                      class="bm-thumb-night"
-                      src="assets/logo-index/logos/03/white-on-black.svg"
-                      alt=""
-                    />
-                  </div>
-                  <div class="brand-marks-thumb__cell">
-                    <img
-                      class="bm-thumb-day"
-                      src="assets/logo-index/logos/05/original.svg"
-                      alt=""
-                    />
-                    <img
-                      class="bm-thumb-night"
-                      src="assets/logo-index/logos/05/white-on-black.svg"
-                      alt=""
-                    />
-                  </div>
-                  <div class="brand-marks-thumb__cell">
-                    <img
-                      class="bm-thumb-day"
-                      src="assets/logo-index/logos/07/original.svg"
-                      alt=""
-                    />
-                    <img
-                      class="bm-thumb-night"
-                      src="assets/logo-index/logos/07/white-on-black.svg"
-                      alt=""
-                    />
-                  </div>
-                  <div class="brand-marks-thumb__cell">
-                    <img
-                      class="bm-thumb-day"
-                      src="assets/logo-index/logos/09/original.svg"
-                      alt=""
-                    />
-                    <img
-                      class="bm-thumb-night"
-                      src="assets/logo-index/logos/09/white-on-black.svg"
-                      alt=""
-                    />
-                  </div>
-                  <div class="brand-marks-thumb__cell">
-                    <img
-                      class="bm-thumb-day"
-                      src="assets/logo-index/logos/11/original.svg"
-                      alt=""
-                    />
-                    <img
-                      class="bm-thumb-night"
-                      src="assets/logo-index/logos/11/white-on-black.svg"
-                      alt=""
-                    />
-                  </div>
-                </div>
-              </div>
+              <picture>
+                <source
+                  srcset="assets/logo-index/dbc-brand-marks-cover.webp"
+                  type="image/webp"
+                />
+                <img
+                  src="assets/logo-index/dbc-brand-marks-cover.jpg"
+                  alt="Design by Ching Brand Marks"
+                  class="project-image"
+                  loading="lazy"
+                />
+              </picture>
               <div class="card-header">
                 <span class="project-title">Brand Marks</span>
                 <span class="toggle-expand" aria-hidden="true">→</span>
@@ -1531,74 +1467,43 @@
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
+        <footer class="footer" aria-label="Footer">
       <div class="container footer-container">
-        <div class="footer-logo">
-          <a
-            href="index.html"
-            class="nav-logo"
-            aria-label="Design by Ching Home"
-          >
-            <img
-              src="assets/logo/dbc-logo.svg"
-              alt="Design by Ching Logo"
-              class="footer-logo-img"
-              loading="lazy"
-            />
-          </a>
-          <p class="small-text footer-copyright">DBC | © 2025</p>
-          <a href="#top" class="back-to-top small-text">
-            BACK TO TOP
-            <span
-              aria-hidden="true"
-              class="top-arrow"
-              style="font-size: 1.2em; margin-left: 0.3em"
-              >&#8593;</span
-            >
-          </a>
-        </div>
-        <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-logo">
+            <a href="/index.html" class="footer-logo-link" aria-label="Design by Ching Home">
+              <img
+                src="/assets/logo/dbc-logo.svg"
+                alt="Design by Ching"
+                class="footer-logo-img"
+                loading="lazy"
+              />
+            </a>
+            <p class="footer-descriptor">Brand Identity &amp; Logo Studio — Sydney</p>
+            <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
+          </div>
           <div class="footer-column">
             <h3 class="footer-title">Explore</h3>
             <ul>
-              <li><a href="about.html" class="footer-link">About Us</a></li>
-              <li>
-                <a href="portfolio.html" class="footer-link">Portfolio</a>
-              </li>
-              <li><a href="services.html" class="footer-link">Services</a></li>
+              <li><a href="/about.html" class="footer-link">About</a></li>
+              <li><a href="/portfolio.html" class="footer-link">Portfolio</a></li>
+              <li><a href="/logos" class="footer-link">Brand Marks</a></li>
+              <li><a href="/services.html" class="footer-link">Services</a></li>
             </ul>
           </div>
           <div class="footer-column">
             <h3 class="footer-title">Connect</h3>
             <ul>
-              <li><a href="contact.html" class="footer-link">Contact Us</a></li>
-              <li>
-                <a href="testimonials.html" class="footer-link">Testimonials</a>
-              </li>
-              <li><a href="blog.html" class="footer-link">Blog</a></li>
+              <li><a href="/testimonials.html" class="footer-link">Testimonials</a></li>
+              <li><a href="/blog.html" class="footer-link">Blog</a></li>
+              <li><a href="/project-brief.html" class="footer-link">Start a Project</a></li>
+              <li><a href="/contact.html" class="footer-link">Contact</a></li>
             </ul>
           </div>
-          <div class="footer-column">
-            <h3 class="footer-title">Resources</h3>
-            <ul>
-              <li><a href="faqs.html" class="footer-link">FAQs</a></li>
-              <li><a href="blog.html#guides" class="footer-link">Guides</a></li>
-              <li>
-                <a href="contact.html#support" class="footer-link">Support</a>
-              </li>
-              <li>
-                <a href="privacy-policy.html" class="footer-link"
-                  >Privacy Policy</a
-                >
-              </li>
-              <li>
-                <a href="terms-conditions.html" class="footer-link"
-                  >Terms & Condition</a
-                >
-              </li>
-            </ul>
-          </div>
+        </div>
+        <div class="footer-meta">
+          <p class="footer-meta-copy">© 2026 DESIGN BY CHING</p>
+          <p class="footer-meta-location">SYDNEY, AUSTRALIA</p>
         </div>
       </div>
     </footer>
