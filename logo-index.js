@@ -10,18 +10,23 @@
     e: "dark-mode",
   };
 
-  const SPIN_INDICES = [4, 3, 2, 1, 0, 4, 3, 2, 1, 0];
-  const SPIN_DELAYS_MS = [100, 130, 160, 200, 260, 330, 420, 540, 700];
+  const REVEAL_SEQUENCE = [0, 1, 2, 3, 4, 0];
+  const REVEAL_HOLD_MS = 750;
+  const REVEAL_FADE_MS = 480;
 
-  const headerEl = document.getElementById("logo-index-header");
+  const stageEl = document.getElementById("logo-specimen-stage");
+  const toolbarEl =
+    document.getElementById("logo-index-toolbar") ||
+    document.getElementById("logo-index-header");
   const gridEl = document.getElementById("logo-grid");
   const viewerEl = document.getElementById("logo-viewer");
-  const stageEl = document.getElementById("viewer-stage");
+  const stageLogoEl = document.getElementById("viewer-stage");
   const closeBtn = document.getElementById("viewer-close");
   const indicatorsEl = document.getElementById("viewer-indicators");
   const prevNav = document.getElementById("viewer-prev");
   const nextNav = document.getElementById("viewer-next");
   const modeButtons = document.querySelectorAll(".logo-index-mode");
+  const themeToggle = document.getElementById("toggle");
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -30,14 +35,15 @@
   let manifest = null;
   let tileEntries = [];
   let currentGridMode = "a";
+  let userExplicitMode = false;
   let openLogo = null;
   let variantIndex = 0;
   let layers = [];
   let savedScrollY = 0;
   let lastOpenedTile = null;
   let irisOrigin = { cx: 0, cy: 0 };
-  let spinActive = false;
-  let spinTimeouts = [];
+  let autoPassActive = false;
+  let autoPassTimeouts = [];
   let isClosing = false;
   let closeSession = 0;
   let closeFallbackTimer = null;
@@ -59,6 +65,29 @@
     return logo.variants.find(function (v) {
       return v.key === key;
     });
+  }
+
+  function detectInitialGridMode() {
+    if (
+      localStorage.getItem("theme-mode") === "night" ||
+      document.body.classList.contains("night-mode")
+    ) {
+      return "c";
+    }
+    return "a";
+  }
+
+  function syncModeButtons() {
+    modeButtons.forEach(function (btn) {
+      var isActive = btn.getAttribute("data-mode") === currentGridMode;
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+  }
+
+  function applyStageModeAttribute() {
+    if (stageEl) {
+      stageEl.setAttribute("data-grid-mode", currentGridMode);
+    }
   }
 
   function getTileCenter(el) {
@@ -83,58 +112,63 @@
   }
 
   function applyStageAspect(logo) {
-    stageEl.style.setProperty("--ar", String(logo.aspectRatio));
+    stageLogoEl.style.setProperty("--ar", String(logo.aspectRatio));
   }
 
   function resetLayerTransitions() {
     layers.forEach(function (layer) {
       layer.style.transitionDuration = "";
+      layer.style.transitionTimingFunction = "";
     });
   }
 
-  function cancelPrecisionSpin() {
-    spinActive = false;
-    spinTimeouts.forEach(clearTimeout);
-    spinTimeouts = [];
+  function cancelAutoPass() {
+    autoPassActive = false;
+    autoPassTimeouts.forEach(clearTimeout);
+    autoPassTimeouts = [];
     resetLayerTransitions();
   }
 
-  function startPrecisionSpin() {
-    cancelPrecisionSpin();
+  function startSoftRevealPass() {
+    cancelAutoPass();
     if (prefersReducedMotion) {
       goVariant(0, false, 200);
       return;
     }
-    spinActive = true;
-    var step = 0;
-    goVariant(SPIN_INDICES[step], false, 70);
 
-    function queueNext() {
-      if (!spinActive) return;
-      if (step >= SPIN_INDICES.length - 1) {
-        spinActive = false;
-        goVariant(0, false, 320);
+    autoPassActive = true;
+    var step = 0;
+    goVariant(REVEAL_SEQUENCE[step], false, REVEAL_FADE_MS);
+
+    function scheduleNext() {
+      if (!autoPassActive) return;
+      if (step >= REVEAL_SEQUENCE.length - 1) {
+        autoPassActive = false;
         resetLayerTransitions();
         return;
       }
-      var delay = SPIN_DELAYS_MS[step];
-      var timeout = setTimeout(function () {
-        if (!spinActive) return;
+
+      var holdTimer = setTimeout(function () {
+        if (!autoPassActive) return;
         step += 1;
-        var fadeMs = Math.round(delay * 0.65);
-        var isFinal = step >= SPIN_INDICES.length - 1;
-        goVariant(SPIN_INDICES[step], false, isFinal ? 320 : fadeMs);
+        var isFinal = step >= REVEAL_SEQUENCE.length - 1;
+        goVariant(
+          REVEAL_SEQUENCE[step],
+          false,
+          isFinal ? REVEAL_FADE_MS : REVEAL_FADE_MS,
+        );
         if (isFinal) {
-          spinActive = false;
+          autoPassActive = false;
           resetLayerTransitions();
           return;
         }
-        queueNext();
-      }, delay);
-      spinTimeouts.push(timeout);
+        scheduleNext();
+      }, REVEAL_HOLD_MS);
+
+      autoPassTimeouts.push(holdTimer);
     }
 
-    queueNext();
+    scheduleNext();
   }
 
   function preloadAllVariants() {
@@ -146,14 +180,24 @@
     });
   }
 
-  function setGridMode(mode) {
-    if (!manifest || mode === currentGridMode) return;
+  function setGridMode(mode, options) {
+    options = options || {};
+    if (!options.fromTheme) {
+      userExplicitMode = true;
+    }
+    if (!manifest) {
+      currentGridMode = mode;
+      applyStageModeAttribute();
+      syncModeButtons();
+      return;
+    }
+    if (mode === currentGridMode) {
+      syncModeButtons();
+      return;
+    }
     currentGridMode = mode;
-    document.body.setAttribute("data-grid-mode", mode);
-    modeButtons.forEach(function (btn) {
-      var isActive = btn.getAttribute("data-mode") === mode;
-      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-    });
+    applyStageModeAttribute();
+    syncModeButtons();
     applyGridVariants();
   }
 
@@ -170,6 +214,14 @@
       } else {
         entry.cell.style.removeProperty("--tile-cell-bg");
       }
+    });
+  }
+
+  function initThemeToggleSync() {
+    if (!themeToggle) return;
+    themeToggle.addEventListener("change", function () {
+      if (userExplicitMode) return;
+      setGridMode(themeToggle.checked ? "c" : "a", { fromTheme: true });
     });
   }
 
@@ -220,7 +272,7 @@
 
   function revealChoreography() {
     requestAnimationFrame(function () {
-      headerEl.classList.add("is-revealed");
+      if (toolbarEl) toolbarEl.classList.add("is-revealed");
       gridEl.classList.add("is-revealed");
     });
     setTimeout(preloadAllVariants, 120);
@@ -236,18 +288,19 @@
 
   function goVariant(nextIndex, fromUser, transitionMs) {
     if (!openLogo) return;
-    if (fromUser) cancelPrecisionSpin();
+    if (fromUser) cancelAutoPass();
 
     variantIndex = (nextIndex + 5) % 5;
     var variant = openLogo.variants[variantIndex];
     var fade =
-      transitionMs != null ? transitionMs : spinActive ? 130 : 200;
+      transitionMs != null ? transitionMs : autoPassActive ? REVEAL_FADE_MS : 200;
 
     viewerEl.style.background = variantBackground(variant);
     viewerEl.setAttribute("data-ui-contrast", variant.uiContrast);
 
     layers.forEach(function (layer, i) {
       layer.style.transitionDuration = fade + "ms";
+      layer.style.transitionTimingFunction = "ease-in-out";
       layer.classList.toggle("is-active", i === variantIndex);
     });
 
@@ -255,7 +308,7 @@
   }
 
   function buildViewerLayers(logo) {
-    stageEl.innerHTML = "";
+    stageLogoEl.innerHTML = "";
     layers = logo.variants.map(function (variant, i) {
       var img = document.createElement("img");
       img.className = "logo-viewer__layer";
@@ -263,7 +316,7 @@
       img.alt = "";
       img.draggable = false;
       if (i === 0) img.classList.add("is-active");
-      stageEl.appendChild(img);
+      stageLogoEl.appendChild(img);
       return img;
     });
   }
@@ -391,15 +444,16 @@
     viewerEl.classList.add("is-open");
     runIrisOpen(irisOrigin.cx, irisOrigin.cy, function () {
       viewerEl.focus({ preventScroll: true });
-      startPrecisionSpin();
+      startSoftRevealPass();
     });
   }
 
   function finishClose(session) {
     if (session !== closeSession) return;
+    closeSession += 1;
 
     clearCloseIrisListener();
-    cancelPrecisionSpin();
+    cancelAutoPass();
 
     viewerEl.classList.remove("is-open", "is-iris-animating");
     viewerEl.setAttribute("aria-hidden", "true");
@@ -419,7 +473,7 @@
 
     isClosing = true;
     viewerEl.style.pointerEvents = "none";
-    cancelPrecisionSpin();
+    cancelAutoPass();
 
     var session = closeSession;
 
@@ -456,7 +510,7 @@
   viewerEl.addEventListener(
     "pointerdown",
     function () {
-      if (spinActive) cancelPrecisionSpin();
+      if (autoPassActive) cancelAutoPass();
     },
     { capture: true },
   );
@@ -491,6 +545,7 @@
     if (!viewerEl.classList.contains("is-open")) return;
     if (e.key === "Escape") {
       e.preventDefault();
+      cancelAutoPass();
       closeViewer();
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
@@ -506,6 +561,11 @@
       setGridMode(btn.getAttribute("data-mode"));
     });
   });
+
+  currentGridMode = detectInitialGridMode();
+  applyStageModeAttribute();
+  syncModeButtons();
+  initThemeToggleSync();
 
   fetch(MANIFEST_URL)
     .then(function (res) {

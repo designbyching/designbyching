@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore selected brand marks from Design by Ching — a restrained specimen index of logo and identity work directed by Mike Ching."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="brand marks, logo design, brand identity, Design by Ching, Mike Ching, Sydney"
+    />
+    <title>Brand Marks — Design by Ching</title>
+    <link rel="canonical" href="https://www.designbyching.com/logos" />
+    <meta property="og:title" content="Brand Marks — Design by Ching" />
+    <meta
+      property="og:description"
+      content="A Swiss specimen index of selected brand marks from Design by Ching."
+    />
+    <meta property="og:url" content="https://www.designbyching.com/logos" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Brand Marks — Design by Ching" />
+    <meta
+      name="twitter:description"
+      content="A Swiss specimen index of selected brand marks from Design by Ching."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:;"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="logo-index.css?v=6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <nav class="navbar">
+        <div class="container nav-container">
+          <a href="index.html" class="nav-logo">
+            <img
+              src="assets/logo/dbc-logo.svg"
+              alt="Design by Ching Logo"
+              class="logo-img"
+            />
+          </a>
+          <div class="nav-toggles">
+            <div class="theme-toggle-container">
+              <label class="switch" title="Toggle day/night mode">
+                <input
+                  id="toggle"
+                  type="checkbox"
+                  aria-label="Toggle day/night mode"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="menu-toggle-container">
+              <button class="nav-toggle" aria-label="Toggle navigation">
+                <span class="toggle-text">MENU</span>
+              </button>
+            </div>
+          </div>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="portfolio.html">PORTFOLIO</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="testimonials.html">TESTIMONIALS</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="logos-specimen-section" aria-label="Brand marks specimen">
+        <div
+          class="logo-specimen-stage"
+          id="logo-specimen-stage"
+          data-grid-mode="a"
+        >
+          <nav
+            id="logo-index-toolbar"
+            class="logo-index-toolbar"
+            aria-label="Brand marks colorway modes"
+          >
+            <span class="logo-index-label">Brand Marks</span>
+            <div class="logo-index-modes">
+              <button
+                type="button"
+                class="logo-index-mode"
+                data-mode="a"
+                aria-pressed="true"
+              >
+                A
+              </button>
+              <button
+                type="button"
+                class="logo-index-mode"
+                data-mode="b"
+                aria-pressed="false"
+              >
+                B
+              </button>
+              <button
+                type="button"
+                class="logo-index-mode"
+                data-mode="c"
+                aria-pressed="false"
+              >
+                C
+              </button>
+              <button
+                type="button"
+                class="logo-index-mode"
+                data-mode="d"
+                aria-pressed="false"
+              >
+                D
+              </button>
+              <button
+                type="button"
+                class="logo-index-mode"
+                data-mode="e"
+                aria-pressed="false"
+              >
+                E
+              </button>
+            </div>
+          </nav>
+          <p id="logo-index-loading" class="logo-index-loading">Loading…</p>
+          <ul id="logo-grid" class="logo-grid" hidden></ul>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="logo-viewer"
+      class="logo-viewer"
+      tabindex="-1"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Logo viewer"
+    >
+      <button
+        type="button"
+        id="viewer-close"
+        class="logo-viewer__close"
+        aria-label="Close"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="viewer-prev"
+        class="logo-viewer__nav logo-viewer__nav--prev"
+        aria-label="Previous colorway"
+      ></button>
+      <button
+        type="button"
+        id="viewer-next"
+        class="logo-viewer__nav logo-viewer__nav--next"
+        aria-label="Next colorway"
+      ></button>
+      <div class="logo-viewer__stage-wrap">
+        <div id="viewer-stage" class="logo-viewer__stage"></div>
+      </div>
+      <nav
+        id="viewer-indicators"
+        class="logo-viewer__indicators"
+        aria-label="Colorways"
+      ></nav>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-container">
+        <div class="footer-brand">
+          <a
+            href="index.html"
+            class="nav-logo"
+            aria-label="Design by Ching Home"
+          >
+            <img
+              src="assets/logo/dbc-logo.svg"
+              alt="Design by Ching Logo"
+              class="footer-logo-img"
+              loading="lazy"
+            />
+          </a>
+          <p class="small-text footer-copyright">DBC | © 2025</p>
+          <a href="#top" class="back-to-top small-text">
+            BACK TO TOP
+            <span
+              aria-hidden="true"
+              class="top-arrow"
+              style="font-size: 1.2em; margin-left: 0.3em"
+              >&#8593;</span
+            >
+          </a>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h3 class="footer-title">Explore</h3>
+            <ul>
+              <li><a href="about.html" class="footer-link">About Us</a></li>
+              <li>
+                <a href="portfolio.html" class="footer-link">Portfolio</a>
+              </li>
+              <li><a href="services.html" class="footer-link">Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3 class="footer-title">Connect</h3>
+            <ul>
+              <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+              <li>
+                <a href="testimonials.html" class="footer-link">Testimonials</a>
+              </li>
+              <li><a href="blog.html" class="footer-link">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3 class="footer-title">Resources</h3>
+            <ul>
+              <li><a href="faqs.html" class="footer-link">FAQs</a></li>
+              <li><a href="blog.html#guides" class="footer-link">Guides</a></li>
+              <li>
+                <a href="contact.html#support" class="footer-link">Support</a>
+              </li>
+              <li>
+                <a href="privacy-policy.html" class="footer-link"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="terms-conditions.html" class="footer-link"
+                  >Terms & Condition</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <script src="logo-index.js?v=6" defer></script>
+  </body>
+</html>
