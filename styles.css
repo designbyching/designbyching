@@ -2582,7 +2582,7 @@ html {
 /* Project Details */
 .project-details {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 columns desktop */
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: var(--space-sm); /* Tighter gap */
   margin: var(--space-lg) 0;
   padding: var(--space-md); /* Reduced padding */
@@ -3099,4 +3099,29 @@ body.night-mode .footer-meta {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* Back Space Chiro: brand guide link */
+.brand-guide-cta {
+  margin: var(--space-lg) 0;
+}
+
+a.brand-guide-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  letter-spacing: 0.14rem;
+  font-size: var(--small-text-size);
+  padding: 0.45rem 1.1rem;
+  text-decoration: none;
+}
+
+.brand-tagline {
+  margin-bottom: var(--space-lg);
+}
+
+.icon-external {
+  display: block;
+  flex-shrink: 0;
 }
