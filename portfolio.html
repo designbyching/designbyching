@@ -50,7 +50,7 @@
       href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body id="top">
     <!-- Header with Sticky Navbar -->
@@ -100,12 +100,10 @@
         <div class="container">
           <h2>Our Portfolio:</h2>
           <div class="grid-container">
-            <!-- Zhai Associates -->
-            <article
-              class="card grid-item"
-              data-project="zhai-associates"
-              role="button"
-              aria-label="Toggle Zhai and Associates slideshow"
+            <a
+              href="/portfolio/zhai-associates.html"
+              class="card grid-item card-direct-link"
+              aria-label="View Zhai and Associates"
             >
               <picture>
                 <source
@@ -123,73 +121,13 @@
               </picture>
               <div class="card-header">
                 <span class="project-title">The Criminal Lawyer</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/zhai-associates.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/zhai-associates/zhai-card/zhai-associate-1.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/zhai-associates/zhai-card/zhai-associate-1.jpg"
-                      alt="Zhai Associates project image"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/zhai-associates/zhai-card/drugs-offences.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/zhai-associates/zhai-card/drugs-offences.jpg"
-                      alt="Zhai Associates drugs offences design"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/zhai-associates/zhai-card/bail-services.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/zhai-associates/zhai-card/bail-services.jpg"
-                      alt="Zhai Associates bail services design"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
-            <!-- Petti Petti -->
-            <article
-              class="card grid-item"
-              data-project="petti-petti"
-              role="button"
-              aria-label="Toggle Petti Petti project slideshow"
+            </a>
+            <a
+              href="/portfolio/petti-petti.html"
+              class="card grid-item card-direct-link"
+              aria-label="View Petti Petti"
             >
               <picture>
                 <source
@@ -207,73 +145,13 @@
               </picture>
               <div class="card-header">
                 <span class="project-title">Creating Destinations</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/petti-petti.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/petti-petti/petti-card/petti-petti-mirissa-restaurant-bar-&-pool.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/petti-petti/petti-card/petti-petti-mirissa-restaurant-bar-&-pool.jpg"
-                      alt="Petti Petti Mirissa Restaurant Bar & Pool"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/petti-petti/petti-card/pett-petti-mirissa-live-music.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/petti-petti/petti-card/pett-petti-mirissa-live-music.jpg"
-                      alt="Petti Petti Mirissa Live Music"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/petti-petti/petti-card/pett-petti-restaurant-&-bar-night-vibes.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/petti-petti/petti-card/pett-petti-restaurant-&-bar-night-vibes.jpg"
-                      alt="Petti Petti Restaurant & Bar Night Vibes"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
-            <!-- FHIIT -->
-            <article
-              class="card grid-item"
-              data-project="fhiit"
-              role="button"
-              aria-label="Toggle FHIIT project slideshow"
+            </a>
+            <a
+              href="/portfolio/fhiit.html"
+              class="card grid-item card-direct-link"
+              aria-label="View FHIIT"
             >
               <img
                 src="assets/clients/fhiit/fhiit-card/fhiit-brand-identity-design-cover.webp"
@@ -283,70 +161,12 @@
               />
               <div class="card-header">
                 <span class="project-title">Get Fhiit</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/fhiit.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/fhiit/fhiit-card/fhiit-fist-cover.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/fhiit/fhiit-card/fhiit-fist-cover.jpg"
-                      alt="FHIIT Fist Pump Cover"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/fhiit/fhiit-card/fhiit-team-work-cover.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/fhiit/fhiit-card/fhiit-team-work-cover.jpg"
-                      alt="FHIIT Team Work Cover"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/fhiit/fhiit-card/fhiit-dumbbells-cover.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/fhiit/fhiit-card/fhiit-dumbbells-cover.jpg"
-                      alt="FHIIT Dumbbells Cover"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
+            </a>
             <a
               href="/logos"
-              class="card grid-item grid-item-direct"
+              class="card grid-item card-direct-link"
               aria-label="View Brand Marks"
             >
               <picture>
@@ -366,12 +186,10 @@
                 <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
             </a>
-            <!-- Ozstream -->
-            <article
-              class="card grid-item"
-              data-project="ozstream"
-              role="button"
-              aria-label="Toggle Ozstream slideshow"
+            <a
+              href="/portfolio/ozstream.html"
+              class="card grid-item card-direct-link"
+              aria-label="View Ozstream"
             >
               <picture>
                 <source
@@ -389,73 +207,13 @@
               </picture>
               <div class="card-header">
                 <span class="project-title">Empowering Australians</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/ozstream.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/ozstream/ozstream-card/ozstream-user-experience.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/ozstream/ozstream-card/ozstream-user-experience.jpg"
-                      alt="Ozstream user experience design"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/ozstream/ozstream-card/ozstream-promotional-poster.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/ozstream/ozstream-card/ozstream-promotional-poster.jpg"
-                      alt="Ozstream promotional poster"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/ozstream/ozstream-card/ozstream-tshirt-1.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/ozstream/ozstream-card/ozstream-tshirt-1.jpg"
-                      alt="Ozstream t-shirt design"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
-            <!-- Alpha Vet Clinic -->
-            <article
-              class="card grid-item"
-              data-project="alpha-vet-clinic"
-              role="button"
-              aria-label="Toggle Alpha Vet Clinic project slideshow"
+            </a>
+            <a
+              href="/portfolio/alpha-vet-clinic.html"
+              class="card grid-item card-direct-link"
+              aria-label="View Alpha Vet Clinic"
             >
               <picture>
                 <source
@@ -473,73 +231,13 @@
               </picture>
               <div class="card-header">
                 <span class="project-title">Alpha Vet Dubai</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/alpha-vet-clinic.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/alpha-vet-clinic/alpha-vet-card/i-need-a-dogtor.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/alpha-vet-clinic/alpha-vet-card/i-need-a-dogtor.jpg"
-                      alt="I Need a Dogtor"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/alpha-vet-clinic/alpha-vet-card/alpha-vet-clinic-uniform.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/alpha-vet-clinic/alpha-vet-card/alpha-vet-clinic-uniform.jpg"
-                      alt="Alpha Vet Clinic Uniform"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/alpha-vet-clinic/alpha-vet-card/dr-karim-ragab-alpha-vet-uniform.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/alpha-vet-clinic/alpha-vet-card/dr-karim-ragab-alpha-vet-uniform.jpg"
-                      alt="Dr Karim Ragab Alpha Vet Uniform"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
-            <!-- Walaan Skin -->
-            <article
-              class="card grid-item"
-              data-project="walaan-skin"
-              role="button"
-              aria-label="Toggle Walaan Skin project slideshow"
+            </a>
+            <a
+              href="/portfolio/walaan-skin.html"
+              class="card grid-item card-direct-link"
+              aria-label="View Walaan Skin"
             >
               <picture>
                 <source
@@ -557,73 +255,13 @@
               </picture>
               <div class="card-header">
                 <span class="project-title">Product Design</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/walaan-skin.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/walaan-skin/walaan-card/walaan-skin-brand-identity-design.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/walaan-skin/walaan-card/walaan-skin-brand-identity-design.jpg"
-                      alt="Walaan Skin Brand Identity Design"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/walaan-skin/walaan-card/walaan-skin-cosmetics-bottle-design.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/walaan-skin/walaan-card/walaan-skin-cosmetics-bottle-design.jpg"
-                      alt="Walaan Skin Cosmetics Bottle Design"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/walaan-skin/walaan-card/walaan-skin-packaging-design.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/walaan-skin/walaan-card/walaan-skin-packaging-design.jpg"
-                      alt="Walaan Skin Packaging Design"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
-            <!-- The Software Firm -->
-            <article
-              class="card grid-item"
-              data-project="the-software-firm"
-              role="button"
-              aria-label="Toggle The Software Firm project slideshow"
+            </a>
+            <a
+              href="/portfolio/the-software-firm.html"
+              class="card grid-item card-direct-link"
+              aria-label="View The Software Firm"
             >
               <picture>
                 <source
@@ -641,73 +279,13 @@
               </picture>
               <div class="card-header">
                 <span class="project-title">Branding Tech</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/the-software-firm.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/the-software-firm/tsf-card/the-software-firm-employee-badge.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/the-software-firm/tsf-card/the-software-firm-employee-badge.jpg"
-                      alt="The Software Firm Employee Badge"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/the-software-firm/tsf-card/the-software-firm-apple-watch.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/the-software-firm/tsf-card/the-software-firm-apple-watch.jpg"
-                      alt="The Software Firm Apple Watch"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/the-software-firm/tsf-card/the-software-firm-posters.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/the-software-firm/tsf-card/the-software-firm-posters.jpg"
-                      alt="The Software Firm Posters"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
-            <!-- Upkeep and Co -->
-            <article
-              class="card grid-item"
-              data-project="upkeep-and-co"
-              role="button"
-              aria-label="Toggle Upkeep and Co project slideshow"
+            </a>
+            <a
+              href="/portfolio/upkeep-and-co.html"
+              class="card grid-item card-direct-link"
+              aria-label="View Upkeep and Co"
             >
               <picture>
                 <source
@@ -725,73 +303,13 @@
               </picture>
               <div class="card-header">
                 <span class="project-title">Cleaning Sydney</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/upkeep-and-co.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/upkeep-and-co/upkeep-card/upkeep-and-co-book-online-cover.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/upkeep-and-co/upkeep-card/upkeep-and-co-book-online-cover.jpg"
-                      alt="Upkeep and Co Book Online Cover"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/upkeep-and-co/upkeep-card/upkeep-and-co-cleaning-brush.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/upkeep-and-co/upkeep-card/upkeep-and-co-cleaning-brush.jpg"
-                      alt="Upkeep and Co Cleaning Brush"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <picture>
-                    <source
-                      srcset="
-                        assets/clients/upkeep-and-co/upkeep-card/upkeep-and-co-staff-uniforms-cover.webp
-                      "
-                      type="image/webp"
-                    />
-                    <img
-                      src="assets/clients/upkeep-and-co/upkeep-card/upkeep-and-co-staff-uniforms-cover.jpg"
-                      alt="Upkeep and Co Staff Uniforms Cover"
-                      class="slide"
-                      loading="lazy"
-                    />
-                  </picture>
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
-            <!-- Logo Designs -->
-            <article
-              class="card grid-item"
-              data-project="logo-designs"
-              role="button"
-              aria-label="Toggle Logo Designs slideshow"
+            </a>
+            <a
+              href="/portfolio/logo-designs.html"
+              class="card grid-item card-direct-link"
+              aria-label="View Logo Designs"
             >
               <img
                 src="assets/logo/DBC63-01.png"
@@ -801,224 +319,9 @@
               />
               <div class="card-header">
                 <span class="project-title">Logo Designs</span>
-                <span class="toggle-expand">+</span>
+                <span class="toggle-expand" aria-hidden="true">→</span>
               </div>
-              <div class="grid-item-content">
-                <div class="expanded-header">
-                  <a href="portfolio/logo-designs.html" class="view-item"
-                    >VIEW PROJECT</a
-                  >
-                  <span class="toggle-collapse">×</span>
-                </div>
-                <div class="slideshow">
-                  <img
-                    src="assets/logo/DBC63-01.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-02.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-03.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-04.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-07.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-08.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-09.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-10.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-14.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-15.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-16.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-17.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-21.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-22.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-23.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-24.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-28.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-29.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-30.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-31.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-35.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-36.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-37.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-38.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-42.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-43.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-44.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-45.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-49.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-50.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-51.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-52.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/logo/DBC63-56.png"
-                    alt="Logo Design"
-                    class="slide"
-                    loading="lazy"
-                  />
-                  <button class="slideshow-prev" aria-label="Previous slide">
-                    <
-                  </button>
-                  <button class="slideshow-next" aria-label="Next slide">
-                    >
-                  </button>
-                </div>
-              </div>
-            </article>
-
+            </a>
           </div>
 
           <!-- Project Buttons -->

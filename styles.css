@@ -1243,14 +1243,35 @@ a:hover {
   cursor: pointer;
 }
 
+.card-direct-link,
 .grid-item-direct {
   display: block;
   text-decoration: none;
   color: inherit;
 }
 
+.card-direct-link:hover,
+.card-direct-link:focus-visible,
+.grid-item-direct:hover,
+.grid-item-direct:focus-visible {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-direct-link:focus-visible,
+.grid-item-direct:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.card-direct-link .project-image,
 .grid-item-direct .project-image {
   object-position: 34% 50%;
+}
+
+body.night-mode .card-direct-link:focus-visible,
+body.night-mode .grid-item-direct:focus-visible {
+  outline-color: var(--accent-color);
 }
 
 .grid-container .project-image {
