@@ -1249,6 +1249,10 @@ a:hover {
   color: inherit;
 }
 
+.grid-item-direct .project-image {
+  object-position: 34% 50%;
+}
+
 .grid-container .project-image {
   width: 100%;
   height: 100%;
