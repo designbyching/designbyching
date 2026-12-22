@@ -315,6 +315,16 @@ document.addEventListener("DOMContentLoaded", () => {
           target.className,
         );
 
+        if (item.classList.contains("grid-item-direct")) {
+          if (link || isNavButton || isCollapseToggle) {
+            event.stopPropagation();
+            return;
+          }
+          const dest = item.getAttribute("href");
+          if (dest) window.location.href = dest;
+          return;
+        }
+
         if (link || isNavButton || isCollapseToggle) {
           event.stopPropagation();
           return;
