@@ -3089,3 +3089,206 @@ body.night-mode .footer-meta {
   align-items: center;
   gap: 0.5rem;
 }
+
+/* Back Space Chiro: brand guide CTA, captions, PDF modal */
+.brand-guide-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-md) 0 var(--space-lg);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--secondary-text);
+  border-bottom: 1px solid var(--secondary-text);
+}
+
+.brand-guide-cta-link {
+  font-size: var(--small-text-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary-text);
+  text-decoration: none;
+}
+
+.brand-guide-cta-link:hover,
+.brand-guide-cta-link:focus-visible {
+  color: var(--text-color);
+  text-decoration: underline;
+}
+
+.brand-tagline {
+  margin-bottom: var(--space-lg);
+}
+
+.project-slideshow .slideshow-captions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.75rem;
+  z-index: 2;
+  pointer-events: none;
+  text-align: center;
+  padding: 0 var(--space-md);
+}
+
+.project-slideshow .slideshow-captions p {
+  margin: 0;
+  font-size: var(--small-text-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-color);
+  background: color-mix(in srgb, var(--card-bg) 82%, transparent);
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+}
+
+body.brand-guide-modal-open {
+  overflow: hidden;
+}
+
+.brand-guide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.brand-guide-modal[hidden] {
+  display: none !important;
+}
+
+.brand-guide-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #0c0c0c;
+  opacity: 0.97;
+}
+
+.brand-guide-modal-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100vh;
+  border: 1px solid color-mix(in srgb, #fff 12%, transparent);
+}
+
+.brand-guide-modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: #0c0c0c;
+  color: #fff;
+  border-bottom: 1px solid color-mix(in srgb, #fff 14%, transparent);
+  font-size: var(--small-text-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.brand-guide-modal-title {
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.brand-guide-modal-page {
+  color: color-mix(in srgb, #fff 70%, transparent);
+}
+
+.brand-guide-modal-jump input {
+  width: 3.5rem;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, #fff 25%, transparent);
+  color: #fff;
+  padding: 0.2rem 0.35rem;
+  font: inherit;
+}
+
+.brand-guide-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.brand-guide-modal-actions button,
+.brand-guide-modal-close {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, #fff 22%, transparent);
+  color: #fff;
+  cursor: pointer;
+  padding: 0.35rem 0.55rem;
+  font: inherit;
+  line-height: 1;
+  min-width: 2rem;
+}
+
+.brand-guide-modal-actions button:hover,
+.brand-guide-modal-actions button:focus-visible,
+.brand-guide-modal-close:hover,
+.brand-guide-modal-close:focus-visible {
+  border-color: #fff;
+}
+
+.brand-guide-modal-open {
+  color: color-mix(in srgb, #fff 75%, transparent);
+  text-decoration: none;
+  padding: 0.35rem 0.5rem;
+}
+
+.brand-guide-modal-open:hover,
+.brand-guide-modal-open:focus-visible {
+  color: #fff;
+}
+
+.brand-guide-modal-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  background: #0c0c0c;
+  position: relative;
+  min-height: 0;
+}
+
+.brand-guide-modal-body canvas {
+  display: block;
+  box-shadow: 0 0 0 1px color-mix(in srgb, #fff 10%, transparent);
+}
+
+.brand-guide-modal-spinner {
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid color-mix(in srgb, #fff 20%, transparent);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: brand-guide-spin 0.7s linear infinite;
+}
+
+.brand-guide-modal-spinner[hidden] {
+  display: none !important;
+}
+
+@keyframes brand-guide-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
