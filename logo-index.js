@@ -13,6 +13,10 @@
   const REVEAL_SEQUENCE = [0, 1, 2, 3, 4, 0];
   const REVEAL_HOLD_MS = 750;
   const REVEAL_FADE_MS = 480;
+  const EAGER_TILE_COUNT = 15;
+  const INITIAL_PRELOAD_COUNT = 20;
+
+  const preloadedFiles = new Set();
 
   const stageEl = document.getElementById("logo-specimen-stage");
   const toolbarEl =
@@ -87,6 +91,9 @@
   function applyStageModeAttribute() {
     if (stageEl) {
       stageEl.setAttribute("data-grid-mode", currentGridMode);
+    }
+    if (document.body.classList.contains("logo-index-page")) {
+      document.body.setAttribute("data-grid-mode", currentGridMode);
     }
   }
 
@@ -171,13 +178,37 @@
     scheduleNext();
   }
 
-  function preloadAllVariants() {
-    manifest.logos.forEach(function (logo) {
-      logo.variants.forEach(function (variant) {
-        var img = new Image();
-        img.src = assetUrl(variant.file);
-      });
+  function preloadAssetFile(relativePath) {
+    if (!relativePath || preloadedFiles.has(relativePath)) return;
+    preloadedFiles.add(relativePath);
+    var img = new Image();
+    img.decoding = "async";
+    img.src = assetUrl(relativePath);
+  }
+
+  function preloadLogoColorways(logo) {
+    if (!logo) return;
+    logo.variants.forEach(function (variant) {
+      preloadAssetFile(variant.file);
     });
+  }
+
+  function preloadInitialGridAssets() {
+    if (!manifest) return;
+    manifest.logos.slice(0, INITIAL_PRELOAD_COUNT).forEach(function (logo) {
+      var variant = variantForMode(logo, currentGridMode);
+      if (variant) preloadAssetFile(variant.file);
+    });
+  }
+
+  function attachTileWarmup(btn, logo) {
+    function warm() {
+      preloadLogoColorways(logo);
+      btn.removeEventListener("pointerenter", warm);
+      btn.removeEventListener("focus", warm);
+    }
+    btn.addEventListener("pointerenter", warm, { passive: true });
+    btn.addEventListener("focus", warm);
   }
 
   function setGridMode(mode, options) {
@@ -248,14 +279,16 @@
       img.className = "logo-tile__mark";
       img.src = assetUrl(variant.file);
       img.alt = "";
-      img.loading = index < 6 ? "eager" : "lazy";
+      img.loading = index < EAGER_TILE_COUNT ? "eager" : "lazy";
       img.decoding = "async";
 
       optical.appendChild(img);
       cell.appendChild(optical);
       btn.appendChild(cell);
+      attachTileWarmup(btn, logo);
       btn.addEventListener("click", function () {
         if (isClosing) return;
+        preloadLogoColorways(logo);
         lastOpenedTile = btn;
         openViewer(logo, btn);
       });
@@ -275,7 +308,7 @@
       if (toolbarEl) toolbarEl.classList.add("is-revealed");
       gridEl.classList.add("is-revealed");
     });
-    setTimeout(preloadAllVariants, 120);
+    setTimeout(preloadInitialGridAssets, 120);
   }
 
   function updateIndicators() {
@@ -308,6 +341,7 @@
   }
 
   function buildViewerLayers(logo) {
+    preloadLogoColorways(logo);
     stageLogoEl.innerHTML = "";
     layers = logo.variants.map(function (variant, i) {
       var img = document.createElement("img");
