@@ -46,6 +46,8 @@
   let layers = [];
   let savedScrollY = 0;
   let lastOpenedTile = null;
+  let openedViewerWithKeyboard = false;
+  let closedViewerWithKeyboard = false;
   let irisOrigin = { cx: 0, cy: 0 };
   let autoPassActive = false;
   let autoPassTimeouts = [];
@@ -290,10 +292,12 @@
       cell.appendChild(optical);
       btn.appendChild(cell);
       attachTileWarmup(btn, logo);
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
         if (isClosing) return;
         preloadLogoColorways(logo);
         lastOpenedTile = btn;
+        openedViewerWithKeyboard = e.detail === 0;
+        closedViewerWithKeyboard = false;
         openViewer(logo, btn);
       });
 
@@ -501,9 +505,14 @@
     openLogo = null;
     isClosing = false;
     window.scrollTo(0, savedScrollY);
-    if (lastOpenedTile) {
+    if (
+      lastOpenedTile &&
+      (openedViewerWithKeyboard || closedViewerWithKeyboard)
+    ) {
       lastOpenedTile.focus({ preventScroll: true });
     }
+    openedViewerWithKeyboard = false;
+    closedViewerWithKeyboard = false;
   }
 
   function closeViewer() {
@@ -536,7 +545,10 @@
     runIrisClose(cx, cy, session, complete);
   }
 
-  closeBtn.addEventListener("click", closeViewer);
+  closeBtn.addEventListener("click", function (e) {
+    closedViewerWithKeyboard = e.detail === 0;
+    closeViewer();
+  });
 
   prevNav.addEventListener("click", function () {
     goVariant(variantIndex - 1, true);
@@ -584,6 +596,7 @@
     if (e.key === "Escape") {
       e.preventDefault();
       cancelAutoPass();
+      closedViewerWithKeyboard = true;
       closeViewer();
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
