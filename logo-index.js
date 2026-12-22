@@ -1,6 +1,7 @@
 (function () {
   const ASSET_BASE = "assets/logo-index/";
-  const MANIFEST_URL = ASSET_BASE + "manifest.json?v=10";
+  const ASSET_CACHE_BUST = "?v=11";
+  const MANIFEST_URL = ASSET_BASE + "manifest.json" + ASSET_CACHE_BUST;
 
   const MODE_VARIANT_KEYS = {
     a: "original",
@@ -61,7 +62,10 @@
   }
 
   function assetUrl(relativePath) {
-    return ASSET_BASE + relativePath;
+    if (!relativePath || relativePath.indexOf("?") !== -1) {
+      return ASSET_BASE + relativePath;
+    }
+    return ASSET_BASE + relativePath + ASSET_CACHE_BUST;
   }
 
   function variantForMode(logo, mode) {
