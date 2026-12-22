@@ -2571,7 +2571,7 @@ html {
 /* Project Details */
 .project-details {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 columns desktop */
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: var(--space-sm); /* Tighter gap */
   margin: var(--space-lg) 0;
   padding: var(--space-md); /* Reduced padding */
