@@ -8,33 +8,6 @@
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   const TOTAL_PAGES = 54;
 
-  function syncSlideshowCaptions() {
-    const slideshow = document.getElementById("backspace-gallery");
-    if (!slideshow) return;
-    const captions = slideshow.querySelector(".slideshow-captions");
-    if (!captions) return;
-    const slides = slideshow.querySelectorAll(".project-slide");
-
-    function update() {
-      const idx = Array.from(slides).findIndex((s) =>
-        s.classList.contains("active"),
-      );
-      captions.querySelectorAll("p").forEach((p, i) => {
-        p.classList.toggle("active", i === idx);
-        p.hidden = i !== idx;
-      });
-    }
-
-    slides.forEach((slide) => {
-      const observer = new MutationObserver(update);
-      observer.observe(slide, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
-    });
-    update();
-  }
-
   let pdfJsLoadPromise = null;
   function loadPdfJs() {
     if (window.pdfjsLib) {
@@ -240,7 +213,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    syncSlideshowCaptions();
     initBrandGuideViewer();
   });
 })();
