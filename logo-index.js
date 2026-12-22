@@ -39,6 +39,10 @@
   let spinActive = false;
   let spinTimeouts = [];
   let isClosing = false;
+  let closeSession = 0;
+  let closeFallbackTimer = null;
+  let closeIrisEndHandler = null;
+  const CLOSE_FALLBACK_MS = 460;
   let touchStartX = 0;
   let touchStartY = 0;
 
@@ -283,47 +287,80 @@
     });
   }
 
-  function runIris(open, cx, cy, done) {
+  function clearCloseIrisListener() {
+    if (closeIrisEndHandler) {
+      viewerEl.removeEventListener("transitionend", closeIrisEndHandler);
+      closeIrisEndHandler = null;
+    }
+    if (closeFallbackTimer) {
+      clearTimeout(closeFallbackTimer);
+      closeFallbackTimer = null;
+    }
+  }
+
+  function runIrisOpen(cx, cy, done) {
     if (prefersReducedMotion) {
-      viewerEl.style.clipPath = open ? "none" : "";
+      viewerEl.style.clipPath = "none";
       done();
       return;
     }
-
     var radius = maxIrisRadius(cx, cy);
     viewerEl.classList.add("is-iris-animating");
-
-    if (open) {
-      viewerEl.style.clipPath = "circle(0px at " + cx + "px " + cy + "px)";
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          viewerEl.style.clipPath =
-            "circle(" + radius + "px at " + cx + "px " + cy + "px)";
-        });
-      });
-    } else {
-      viewerEl.style.clipPath =
-        "circle(" + radius + "px at " + cx + "px " + cy + "px)";
-      requestAnimationFrame(function () {
-        viewerEl.style.clipPath =
-          "circle(0px at " + cx + "px " + cy + "px)";
-      });
-    }
+    viewerEl.style.clipPath =
+      "circle(0px at " + cx + "px " + cy + "px)";
 
     function onEnd(e) {
-      if (e.propertyName !== "clip-path") return;
+      if (e.target !== viewerEl || e.propertyName !== "clip-path") return;
       viewerEl.removeEventListener("transitionend", onEnd);
       viewerEl.classList.remove("is-iris-animating");
-      if (open) {
-        viewerEl.style.clipPath = "none";
-      }
+      viewerEl.style.clipPath = "none";
       done();
     }
 
     viewerEl.addEventListener("transitionend", onEnd);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        viewerEl.style.clipPath =
+          "circle(" + radius + "px at " + cx + "px " + cy + "px)";
+      });
+    });
+  }
+
+  function runIrisClose(cx, cy, session, done) {
+    if (prefersReducedMotion) {
+      done(session);
+      return;
+    }
+
+    var radius = maxIrisRadius(cx, cy);
+
+    clearCloseIrisListener();
+    viewerEl.classList.remove("is-iris-animating");
+    viewerEl.style.clipPath =
+      "circle(" + radius + "px at " + cx + "px " + cy + "px)";
+    void viewerEl.offsetWidth;
+    viewerEl.classList.add("is-iris-animating");
+
+    closeIrisEndHandler = function (e) {
+      if (e.target !== viewerEl || e.propertyName !== "clip-path") return;
+      clearCloseIrisListener();
+      done(session);
+    };
+    viewerEl.addEventListener("transitionend", closeIrisEndHandler);
+
+    requestAnimationFrame(function () {
+      if (session !== closeSession) return;
+      viewerEl.style.clipPath =
+        "circle(0px at " + cx + "px " + cy + "px)";
+    });
   }
 
   function openViewer(logo, tileBtn) {
+    closeSession += 1;
+    clearCloseIrisListener();
+    viewerEl.style.pointerEvents = "";
+    viewerEl.classList.remove("is-iris-animating");
+
     savedScrollY = window.scrollY;
     openLogo = logo;
     variantIndex = 0;
@@ -349,18 +386,25 @@
       return;
     }
 
+    viewerEl.style.clipPath =
+      "circle(0px at " + irisOrigin.cx + "px " + irisOrigin.cy + "px)";
     viewerEl.classList.add("is-open");
-    runIris(true, irisOrigin.cx, irisOrigin.cy, function () {
+    runIrisOpen(irisOrigin.cx, irisOrigin.cy, function () {
       viewerEl.focus({ preventScroll: true });
       startPrecisionSpin();
     });
   }
 
-  function finishClose() {
+  function finishClose(session) {
+    if (session !== closeSession) return;
+
+    clearCloseIrisListener();
     cancelPrecisionSpin();
-    viewerEl.classList.remove("is-open");
+
+    viewerEl.classList.remove("is-open", "is-iris-animating");
     viewerEl.setAttribute("aria-hidden", "true");
     viewerEl.style.clipPath = "";
+    viewerEl.style.pointerEvents = "";
     document.body.style.overflow = "";
     openLogo = null;
     isClosing = false;
@@ -372,8 +416,12 @@
 
   function closeViewer() {
     if (isClosing || !viewerEl.classList.contains("is-open")) return;
+
     isClosing = true;
+    viewerEl.style.pointerEvents = "none";
     cancelPrecisionSpin();
+
+    var session = closeSession;
 
     var cx = irisOrigin.cx;
     var cy = irisOrigin.cy;
@@ -383,13 +431,17 @@
       cy = center.cy;
     }
 
+    function complete() {
+      finishClose(session);
+    }
+
     if (prefersReducedMotion) {
-      finishClose();
+      complete();
       return;
     }
 
-    viewerEl.style.clipPath = "none";
-    runIris(false, cx, cy, finishClose);
+    closeFallbackTimer = setTimeout(complete, CLOSE_FALLBACK_MS);
+    runIrisClose(cx, cy, session, complete);
   }
 
   closeBtn.addEventListener("click", closeViewer);

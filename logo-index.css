@@ -145,12 +145,14 @@ body.logo-index-page[data-grid-mode="d"] {
 .logo-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
+  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
-  background: var(--hairline);
-  transition: background-color 240ms ease;
+  background: transparent;
+  border-top: 1px solid var(--hairline);
+  border-left: 1px solid var(--hairline);
+  transition: border-color 240ms ease;
   opacity: 0;
 }
 
@@ -180,6 +182,8 @@ body.logo-index-page[data-grid-mode="d"] {
   margin: 0;
   padding: 0;
   border: none;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
   background: var(--cell-bg);
   cursor: pointer;
   width: 100%;
@@ -188,7 +192,8 @@ body.logo-index-page[data-grid-mode="d"] {
   -webkit-tap-highlight-color: transparent;
   transition:
     opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms ease;
+    background-color 240ms ease,
+    border-color 240ms ease;
 }
 
 .logo-grid.is-revealed .logo-tile {
