@@ -46,14 +46,14 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; script-src 'self' https://cdnjs.cloudflare.com; worker-src blob: https://cdnjs.cloudflare.com; img-src 'self' https://images.unsplash.com data:; frame-src https://www.youtube.com;"
+      content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' https://images.unsplash.com data:; frame-src https://www.youtube.com;"
     />
     <title>Backspace Chiro Sydney — Brand Identity | Design by Ching</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../styles.css?v=11" />
+    <link rel="stylesheet" href="../styles.css?v=12" />
   </head>
   <body id="top">
     <header class="site-header">
@@ -265,21 +265,12 @@
           </div>
 
           <div class="brand-guide-cta">
-            <button
-              type="button"
-              id="open-brand-guide"
-              class="button-2 brand-guide-cta-btn"
-              aria-expanded="false"
-              aria-controls="brand-guide-modal"
-            >
-              View Brand Guide
-            </button>
             <a
               href="../assets/brand-guides/backspace-chiro-sydney-brand-guide.pdf"
-              class="brand-guide-cta-link"
+              class="button-2 brand-guide-cta-btn"
               target="_blank"
-              rel="noopener"
-              >Open PDF
+              rel="noopener noreferrer"
+              >View Brand Guide
               <svg
                 class="icon-external"
                 width="13"
@@ -488,95 +479,6 @@
       </div>
     </footer>
 
-    <div
-      id="brand-guide-modal"
-      class="brand-guide-modal"
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-label="Back Space Chiropractic Visual Style Guide"
-      tabindex="-1"
-    >
-      <div class="brand-guide-modal-backdrop" data-modal-backdrop></div>
-      <div class="brand-guide-modal-panel">
-        <header class="brand-guide-modal-header">
-          <span class="brand-guide-modal-title">Visual Style Guide</span>
-          <span class="brand-guide-modal-page" data-page-label>1 / 54</span>
-          <label class="brand-guide-modal-jump">
-            <span class="visually-hidden">Jump to page</span>
-            <input
-              type="number"
-              data-page-input
-              min="1"
-              max="54"
-              value="1"
-              aria-label="Page number"
-            />
-          </label>
-          <div class="brand-guide-modal-actions">
-            <button type="button" data-pdf-prev" aria-label="Previous page">
-              ←
-            </button>
-            <button type="button" data-pdf-next" aria-label="Next page">
-              →
-            </button>
-            <button type="button" data-pdf-zoom-out" aria-label="Zoom out">
-              −
-            </button>
-            <button type="button" data-pdf-fit" aria-label="Fit to viewport">
-              Fit
-            </button>
-            <button type="button" data-pdf-zoom-in" aria-label="Zoom in">
-              +
-            </button>
-            <a
-              href="../assets/brand-guides/backspace-chiro-sydney-brand-guide.pdf"
-              target="_blank"
-              rel="noopener"
-              class="brand-guide-modal-open"
-              >Open PDF
-              <svg
-                class="icon-external"
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              data-pdf-close
-              class="brand-guide-modal-close"
-              aria-label="Close"
-            >
-              ×
-            </button>
-          </div>
-        </header>
-        <div class="brand-guide-modal-body">
-          <div
-            class="brand-guide-modal-spinner"
-            data-pdf-loading
-            hidden
-            aria-live="polite"
-            aria-label="Loading page"
-          ></div>
-          <canvas></canvas>
-        </div>
-      </div>
-    </div>
-
     <script src="../script.js" defer></script>
-    <script src="backspace-chiro-case-study.js" defer></script>
   </body>
 </html>
