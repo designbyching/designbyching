@@ -1,4 +1,4 @@
-/* Design By Ching — Logo Index sample */
+/* Design By Ching — Logo Index sample (Swiss minimal) */
 
 *,
 *::before,
@@ -26,18 +26,26 @@ body.logo-index-page {
   -webkit-font-smoothing: antialiased;
 }
 
+.logo-index-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px)
+    clamp(80px, 10vw, 140px);
+  background: #ffffff;
+}
+
 .logo-index-header {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: clamp(2.5rem, 8vw, 4.5rem) clamp(1.25rem, 4vw, 2rem)
-    clamp(1.75rem, 5vw, 3rem);
+  margin: 0 0 clamp(56px, 8vw, 112px);
+  padding: 0;
 }
 
 .logo-index-wordmark {
   display: block;
-  width: clamp(9rem, 28vw, 13.5rem);
-  height: auto;
+  height: clamp(22px, 2.2vw, 30px);
+  width: auto;
   color: #111111;
 }
 
@@ -46,15 +54,15 @@ body.logo-index-page {
 }
 
 .logo-index-main {
-  padding: 0 clamp(1rem, 3vw, 2.5rem) clamp(3rem, 8vw, 5rem);
-  max-width: 1680px;
-  margin: 0 auto;
+  margin: 0;
+  padding: 0;
 }
 
 .logo-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: clamp(0.5rem, 2vw, 1.25rem);
+  row-gap: 48px;
+  column-gap: 24px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -63,18 +71,24 @@ body.logo-index-page {
 @media (min-width: 640px) {
   .logo-grid {
     grid-template-columns: repeat(3, 1fr);
+    row-gap: 64px;
+    column-gap: 32px;
   }
 }
 
 @media (min-width: 1024px) {
   .logo-grid {
     grid-template-columns: repeat(4, 1fr);
+    row-gap: 72px;
+    column-gap: 40px;
   }
 }
 
 @media (min-width: 1440px) {
   .logo-grid {
     grid-template-columns: repeat(5, 1fr);
+    row-gap: 84px;
+    column-gap: 48px;
   }
 }
 
@@ -84,14 +98,14 @@ body.logo-index-page {
   border: none;
   background: transparent;
   cursor: pointer;
-  border-radius: 2px;
+  width: 100%;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s ease;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .logo-tile:hover,
 .logo-tile:focus-visible {
-  opacity: 0.72;
+  opacity: 0.65;
 }
 
 .logo-tile:focus-visible {
@@ -100,21 +114,36 @@ body.logo-index-page {
 }
 
 .logo-tile__cell {
-  --fit: 0.82;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
   width: 100%;
-  padding: clamp(0.5rem, 2vw, 1rem);
+  container-type: size;
+}
+
+.logo-tile__optical {
+  display: grid;
+  place-items: center;
+  width: min(46cqw, calc(44cqh * var(--ar)));
+  height: min(44cqh, calc(46cqw / var(--ar)));
+  max-width: 46%;
+  max-height: 44%;
 }
 
 .logo-tile__mark {
   display: block;
-  width: calc(var(--fit) * 100% * min(1, var(--ar)));
-  height: calc(var(--fit) * 100% * min(1, 1 / var(--ar)));
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   pointer-events: none;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-tile:hover .logo-tile__mark,
+.logo-tile:focus-visible .logo-tile__mark {
+  transform: scale(1.03);
 }
 
 /* Fullscreen viewer */
@@ -130,8 +159,8 @@ body.logo-index-page {
   justify-content: center;
   background: #ffffff;
   transition:
-    background 0.65s ease,
-    opacity 0.35s ease;
+    background 200ms ease,
+    opacity 200ms ease;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -145,11 +174,11 @@ body.logo-index-page {
 
 .logo-viewer__close {
   position: absolute;
-  top: max(0.75rem, env(safe-area-inset-top, 0px));
-  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  top: max(20px, env(safe-area-inset-top, 0px));
+  right: max(20px, env(safe-area-inset-right, 0px));
   z-index: 4;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
   background: transparent;
@@ -157,14 +186,13 @@ body.logo-index-page {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  transition: opacity 0.2s ease;
+  opacity: 0.55;
+  transition: opacity 200ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.logo-viewer__close:hover,
-.logo-viewer__close:focus-visible {
-  opacity: 0.65;
+.logo-viewer__close:hover {
+  opacity: 1;
 }
 
 .logo-viewer__close:focus-visible {
@@ -173,10 +201,10 @@ body.logo-index-page {
 }
 
 .logo-viewer__close svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 18px;
+  height: 18px;
   stroke: currentColor;
-  stroke-width: 1.75;
+  stroke-width: 1;
 }
 
 .logo-viewer[data-ui-contrast="dark"] .logo-viewer__close {
@@ -193,14 +221,32 @@ body.logo-index-page {
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: calc(3.25rem + env(safe-area-inset-top, 0px)) clamp(1rem, 4vw, 2rem)
-    calc(3.5rem + env(safe-area-inset-bottom, 0px));
   min-height: 0;
 }
 
 .logo-viewer__stage {
   position: relative;
   flex-shrink: 0;
+  --viewer-max-w: 42vw;
+  --viewer-max-h: 18vh;
+  width: min(var(--viewer-max-w), calc(var(--viewer-max-h) * var(--ar, 1)));
+  height: min(var(--viewer-max-h), calc(var(--viewer-max-w) / var(--ar, 1)));
+  max-width: var(--viewer-max-w);
+  max-height: var(--viewer-max-h);
+}
+
+@media (min-width: 640px) {
+  .logo-viewer__stage {
+    --viewer-max-w: min(34vw, 320px);
+    --viewer-max-h: min(22vh, 220px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .logo-viewer__stage {
+    --viewer-max-w: min(26vw, 340px);
+    --viewer-max-h: min(24vh, 220px);
+  }
 }
 
 .logo-viewer__layer {
@@ -209,8 +255,9 @@ body.logo-index-page {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transition: opacity 200ms ease;
   pointer-events: none;
 }
 
@@ -248,35 +295,28 @@ body.logo-index-page {
 
 .logo-viewer__indicators {
   position: absolute;
-  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  bottom: max(28px, calc(28px + env(safe-area-inset-bottom, 0px)));
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
   display: flex;
-  gap: 0.5rem;
+  gap: 10px;
   align-items: center;
-  padding: 0.35rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(8px);
-}
-
-.logo-viewer[data-ui-contrast="light"] .logo-viewer__indicators {
-  background: rgba(255, 255, 255, 0.12);
+  margin: 0;
+  padding: 0;
+  background: none;
 }
 
 .logo-viewer__dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 5px;
+  height: 5px;
   padding: 0;
   border: none;
   border-radius: 50%;
   background: currentColor;
-  opacity: 0.35;
+  opacity: 0.28;
   cursor: pointer;
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+  transition: opacity 200ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -289,18 +329,17 @@ body.logo-index-page {
 }
 
 .logo-viewer__dot.is-active {
-  opacity: 1;
-  transform: scale(1.2);
+  opacity: 0.9;
 }
 
 .logo-viewer__dot:hover,
 .logo-viewer__dot:focus-visible {
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .logo-viewer__dot:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .logo-index-loading {
@@ -313,6 +352,7 @@ body.logo-index-page {
 
 @media (prefers-reduced-motion: reduce) {
   .logo-tile,
+  .logo-tile__mark,
   .logo-viewer,
   .logo-viewer__layer,
   .logo-viewer__close,

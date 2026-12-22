@@ -20,6 +20,7 @@
   let resumeTimer = null;
   let userPausedAuto = false;
   let savedScrollY = 0;
+  let lastOpenedTile = null;
   let touchStartX = 0;
   let touchStartY = 0;
 
@@ -31,39 +32,8 @@
     return ASSET_BASE + relativePath;
   }
 
-  function fitLogoBox(aspectRatio) {
-    const padX = Math.max(32, window.innerWidth * 0.04);
-    const padTop =
-      56 +
-      (parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue(
-          "env(safe-area-inset-top)",
-        ) || 0,
-      ) || 0);
-    const padBottom =
-      72 +
-      (parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue(
-          "env(safe-area-inset-bottom)",
-        ) || 0,
-      ) || 0);
-
-    const maxW = window.innerWidth - padX * 2;
-    const maxH = window.innerHeight - padTop - padBottom;
-    let w = maxW;
-    let h = w / aspectRatio;
-    if (h > maxH) {
-      h = maxH;
-      w = h * aspectRatio;
-    }
-    return { width: w, height: h };
-  }
-
-  function applyStageSize() {
-    if (!openLogo) return;
-    const { width, height } = fitLogoBox(openLogo.aspectRatio);
-    stageEl.style.width = width + "px";
-    stageEl.style.height = height + "px";
+  function applyStageAspect(logo) {
+    stageEl.style.setProperty("--ar", String(logo.aspectRatio));
   }
 
   function clearAutoTimer() {
@@ -117,6 +87,9 @@
       const cell = document.createElement("div");
       cell.className = "logo-tile__cell";
 
+      const optical = document.createElement("div");
+      optical.className = "logo-tile__optical";
+
       const img = document.createElement("img");
       img.className = "logo-tile__mark";
       img.src = assetUrl(original.file);
@@ -124,9 +97,11 @@
       img.loading = index < 6 ? "eager" : "lazy";
       img.decoding = "async";
 
-      cell.appendChild(img);
+      optical.appendChild(img);
+      cell.appendChild(optical);
       btn.appendChild(cell);
       btn.addEventListener("click", function () {
+        lastOpenedTile = btn;
         openViewer(logo);
       });
       li.appendChild(btn);
@@ -203,7 +178,7 @@
     preloadLogoVariants(logo);
     buildViewerLayers(logo);
     buildIndicators(logo);
-    applyStageSize();
+    applyStageAspect(logo);
 
     const first = logo.variants[0];
     viewerEl.style.background = variantBackground(first);
@@ -225,6 +200,9 @@
     document.body.style.overflow = "";
     openLogo = null;
     window.scrollTo(0, savedScrollY);
+    if (lastOpenedTile) {
+      lastOpenedTile.focus({ preventScroll: true });
+    }
   }
 
   closeBtn.addEventListener("click", closeViewer);
@@ -274,10 +252,6 @@
       e.preventDefault();
       goVariant(variantIndex + 1, true);
     }
-  });
-
-  window.addEventListener("resize", function () {
-    applyStageSize();
   });
 
   fetch(MANIFEST_URL)
