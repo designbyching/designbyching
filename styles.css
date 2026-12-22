@@ -1343,10 +1343,15 @@ body.night-mode .grid-item-direct:focus-visible {
 
 .project-title {
   font-size: var(--font-heading);
-  color: var(--accent-color);
+  color: #ffffff;
   text-align: left;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+/* Light card imagery — dark title for contrast (e.g. Walaan Skin) */
+.portfolio-card--dark-title .project-title {
+  color: #333333;
 }
 
 /* Toggle Icon Enhancements */
@@ -1410,9 +1415,15 @@ body.night-mode .grid-item-direct:focus-visible {
 }
 
 .grid-item:hover .project-title {
-  color: var(--accent-color);
+  color: #ffffff;
   text-decoration: underline;
+  text-decoration-color: #ffffff;
   text-underline-offset: 3px;
+}
+
+.grid-item.portfolio-card--dark-title:hover .project-title {
+  color: #333333;
+  text-decoration-color: #333333;
 }
 
 .grid-item.expanded .project-image {
