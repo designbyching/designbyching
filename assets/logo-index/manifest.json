@@ -226,9 +226,9 @@
     {
       "id": "06",
       "slug": "dbc-06",
-      "width": 541.6,
-      "height": 126.9,
-      "aspectRatio": 4.2679,
+      "width": 497.6,
+      "height": 195,
+      "aspectRatio": 2.5518,
       "variants": [
         {
           "key": "original",
@@ -254,7 +254,8 @@
         {
           "key": "colour-bg",
           "label": "Colour Background",
-          "bgHex": "#2e1b46",
+          "bgHex": "#662d91",
+          "bgCss": "#662d91",
           "uiContrast": "light",
           "file": "logos/06/colour-bg.svg"
         },
@@ -315,7 +316,7 @@
       "id": "08",
       "slug": "dbc-08",
       "width": 488.7,
-      "height": 263.0,
+      "height": 263,
       "aspectRatio": 1.8582,
       "variants": [
         {
@@ -625,7 +626,7 @@
       "id": "15",
       "slug": "dbc-15",
       "width": 204.1,
-      "height": 323.0,
+      "height": 323,
       "aspectRatio": 0.6319,
       "variants": [
         {
@@ -1066,8 +1067,8 @@
     {
       "id": "25",
       "slug": "dbc-25",
-      "width": 215.0,
-      "height": 369.0,
+      "width": 215,
+      "height": 369,
       "aspectRatio": 0.5827,
       "variants": [
         {
@@ -1198,7 +1199,7 @@
     {
       "id": "28",
       "slug": "dbc-28",
-      "width": 543.0,
+      "width": 543,
       "height": 331.9,
       "aspectRatio": 1.636,
       "variants": [
@@ -1243,7 +1244,7 @@
       "id": "29",
       "slug": "dbc-29",
       "width": 162.4,
-      "height": 196.0,
+      "height": 196,
       "aspectRatio": 0.8286,
       "variants": [
         {
@@ -1287,7 +1288,7 @@
       "id": "30",
       "slug": "dbc-30",
       "width": 225.1,
-      "height": 221.0,
+      "height": 221,
       "aspectRatio": 1.0186,
       "variants": [
         {

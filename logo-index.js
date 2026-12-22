@@ -1,6 +1,6 @@
 (function () {
   const ASSET_BASE = "assets/logo-index/";
-  const MANIFEST_URL = ASSET_BASE + "manifest.json";
+  const MANIFEST_URL = ASSET_BASE + "manifest.json?v=10";
 
   const MODE_VARIANT_KEYS = {
     a: "original",
