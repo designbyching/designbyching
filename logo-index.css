@@ -1,4 +1,4 @@
-/* Design By Ching — Logo Index kinetic specimen */
+/* Design by Ching — Brand Marks */
 
 *,
 *::before,
@@ -73,13 +73,13 @@ body.logo-index-page > main {
   transition: background-color 240ms ease;
 }
 
-body.logo-index-page .logos-specimen-section {
+body.logo-index-page .logos-brand-marks-section {
   padding: clamp(24px, 4vw, 48px) 0 0;
   margin: 0;
   background: transparent;
 }
 
-/* Dark specimen backdrop — sync header/footer (independent of site day/night toggle) */
+/* Dark backdrop — sync header/footer (independent of site day/night toggle) */
 body.logo-index-page[data-grid-mode="c"] .footer,
 body.logo-index-page[data-grid-mode="e"] .footer,
 body.logo-index-page[data-grid-mode="d"].night-mode .footer {
@@ -174,7 +174,7 @@ body.logo-index-page[data-grid-mode="d"].night-mode .toggle-text {
   color: #f2f2f2;
 }
 
-/* Site night toggle on, but specimen modes A/B (light backdrop) — keep light chrome */
+/* Site night toggle on, but grid modes A/B (light backdrop) — keep light chrome */
 body.logo-index-page.night-mode[data-grid-mode="a"] .footer,
 body.logo-index-page.night-mode[data-grid-mode="b"] .footer {
   background: #ffffff;
@@ -253,7 +253,7 @@ body.logo-index-page[data-grid-mode="d"]:not(.night-mode) .footer-logo-img {
   filter: none;
 }
 
-.logo-specimen-stage {
+.logo-brand-marks-stage {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--container-padding) clamp(48px, 8vw, 96px);
@@ -264,7 +264,7 @@ body.logo-index-page[data-grid-mode="d"]:not(.night-mode) .footer-logo-img {
   transition: color 240ms ease;
 }
 
-.logo-specimen-stage[data-grid-mode="d"] {
+.logo-brand-marks-stage[data-grid-mode="d"] {
   --cell-bg: transparent;
 }
 
