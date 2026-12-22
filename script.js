@@ -297,8 +297,8 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("Slideshow stopped and reset");
   }
 
-  // Portfolio Toggle and Slideshow
-  const gridItems = document.querySelectorAll(".grid-item");
+  // In-card grid slideshow (case-study related projects only; not index/portfolio direct links)
+  const gridItems = document.querySelectorAll(".grid-item[data-project]");
   if (gridItems.length > 0) {
     gridItems.forEach((item) => {
       item.addEventListener("click", (event) => {
@@ -315,15 +315,6 @@ document.addEventListener("DOMContentLoaded", () => {
           target.className,
         );
 
-        if (item.classList.contains("grid-item-direct")) {
-          if (link || isNavButton || isCollapseToggle) {
-            event.stopPropagation();
-            return;
-          }
-          const dest = item.getAttribute("href");
-          if (dest) window.location.href = dest;
-          return;
-        }
 
         if (link || isNavButton || isCollapseToggle) {
           event.stopPropagation();
@@ -386,11 +377,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Portfolio Filter
+  const portfolioGridItems = document.querySelectorAll(".grid-item");
   const filterButtons = document.querySelectorAll(".filter-button");
   if (filterButtons.length > 0) {
     function filterPortfolio(category) {
       console.log("Filtering by category:", category);
-      gridItems.forEach((item) => {
+      portfolioGridItems.forEach((item) => {
         const slideshow = item.querySelector(".slideshow");
         if (item.classList.contains("expanded")) {
           item.classList.remove("expanded");
