@@ -1276,6 +1276,19 @@ a:hover {
   width: 72%;
   height: 72%;
   object-fit: contain;
+  grid-area: 1 / 1;
+}
+
+.brand-marks-thumb__cell .bm-thumb-night {
+  display: none;
+}
+
+body.night-mode .brand-marks-thumb__cell .bm-thumb-day {
+  display: none;
+}
+
+body.night-mode .brand-marks-thumb__cell .bm-thumb-night {
+  display: block;
 }
 
 .night-mode .brand-marks-thumb,
