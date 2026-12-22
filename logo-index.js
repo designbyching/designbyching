@@ -1,9 +1,19 @@
 (function () {
   const ASSET_BASE = "assets/logo-index/";
   const MANIFEST_URL = ASSET_BASE + "manifest.json";
-  const AUTO_MS = 2800;
-  const RESUME_AUTO_MS = 6000;
 
+  const MODE_VARIANT_KEYS = {
+    a: "original",
+    b: "black-on-white",
+    c: "white-on-black",
+    d: "colour-bg",
+    e: "dark-mode",
+  };
+
+  const SPIN_INDICES = [4, 3, 2, 1, 0, 4, 3, 2, 1, 0];
+  const SPIN_DELAYS_MS = [100, 130, 160, 200, 260, 330, 420, 540, 700];
+
+  const headerEl = document.getElementById("logo-index-header");
   const gridEl = document.getElementById("logo-grid");
   const viewerEl = document.getElementById("logo-viewer");
   const stageEl = document.getElementById("viewer-stage");
@@ -11,16 +21,24 @@
   const indicatorsEl = document.getElementById("viewer-indicators");
   const prevNav = document.getElementById("viewer-prev");
   const nextNav = document.getElementById("viewer-next");
+  const modeButtons = document.querySelectorAll(".logo-index-mode");
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   let manifest = null;
+  let tileEntries = [];
+  let currentGridMode = "a";
   let openLogo = null;
   let variantIndex = 0;
   let layers = [];
-  let autoTimer = null;
-  let resumeTimer = null;
-  let userPausedAuto = false;
   let savedScrollY = 0;
   let lastOpenedTile = null;
+  let irisOrigin = { cx: 0, cy: 0 };
+  let spinActive = false;
+  let spinTimeouts = [];
+  let isClosing = false;
   let touchStartX = 0;
   let touchStartY = 0;
 
@@ -32,67 +50,147 @@
     return ASSET_BASE + relativePath;
   }
 
+  function variantForMode(logo, mode) {
+    const key = MODE_VARIANT_KEYS[mode];
+    return logo.variants.find(function (v) {
+      return v.key === key;
+    });
+  }
+
+  function getTileCenter(el) {
+    const rect = el.getBoundingClientRect();
+    return {
+      cx: rect.left + rect.width / 2,
+      cy: rect.top + rect.height / 2,
+    };
+  }
+
+  function maxIrisRadius(cx, cy) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    return (
+      Math.max(
+        Math.hypot(cx, cy),
+        Math.hypot(w - cx, cy),
+        Math.hypot(cx, h - cy),
+        Math.hypot(w - cx, h - cy),
+      ) + 2
+    );
+  }
+
   function applyStageAspect(logo) {
     stageEl.style.setProperty("--ar", String(logo.aspectRatio));
   }
 
-  function clearAutoTimer() {
-    if (autoTimer) {
-      clearInterval(autoTimer);
-      autoTimer = null;
+  function resetLayerTransitions() {
+    layers.forEach(function (layer) {
+      layer.style.transitionDuration = "";
+    });
+  }
+
+  function cancelPrecisionSpin() {
+    spinActive = false;
+    spinTimeouts.forEach(clearTimeout);
+    spinTimeouts = [];
+    resetLayerTransitions();
+  }
+
+  function startPrecisionSpin() {
+    cancelPrecisionSpin();
+    if (prefersReducedMotion) {
+      goVariant(0, false, 200);
+      return;
     }
-    if (resumeTimer) {
-      clearTimeout(resumeTimer);
-      resumeTimer = null;
+    spinActive = true;
+    var step = 0;
+    goVariant(SPIN_INDICES[step], false, 70);
+
+    function queueNext() {
+      if (!spinActive) return;
+      if (step >= SPIN_INDICES.length - 1) {
+        spinActive = false;
+        goVariant(0, false, 320);
+        resetLayerTransitions();
+        return;
+      }
+      var delay = SPIN_DELAYS_MS[step];
+      var timeout = setTimeout(function () {
+        if (!spinActive) return;
+        step += 1;
+        var fadeMs = Math.round(delay * 0.65);
+        var isFinal = step >= SPIN_INDICES.length - 1;
+        goVariant(SPIN_INDICES[step], false, isFinal ? 320 : fadeMs);
+        if (isFinal) {
+          spinActive = false;
+          resetLayerTransitions();
+          return;
+        }
+        queueNext();
+      }, delay);
+      spinTimeouts.push(timeout);
     }
+
+    queueNext();
   }
 
-  function startAutoTimer() {
-    if (userPausedAuto || !viewerEl.classList.contains("is-open")) return;
-    clearAutoTimer();
-    autoTimer = setInterval(function () {
-      goVariant((variantIndex + 1) % 5, false);
-    }, AUTO_MS);
+  function preloadAllVariants() {
+    manifest.logos.forEach(function (logo) {
+      logo.variants.forEach(function (variant) {
+        var img = new Image();
+        img.src = assetUrl(variant.file);
+      });
+    });
   }
 
-  function pauseAutoFromUser() {
-    userPausedAuto = true;
-    clearAutoTimer();
-    resumeTimer = setTimeout(function () {
-      userPausedAuto = false;
-      startAutoTimer();
-    }, RESUME_AUTO_MS);
+  function setGridMode(mode) {
+    if (!manifest || mode === currentGridMode) return;
+    currentGridMode = mode;
+    document.body.setAttribute("data-grid-mode", mode);
+    modeButtons.forEach(function (btn) {
+      var isActive = btn.getAttribute("data-mode") === mode;
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+    applyGridVariants();
   }
 
-  function preloadLogoVariants(logo) {
-    logo.variants.forEach(function (variant) {
-      const img = new Image();
-      img.src = assetUrl(variant.file);
+  function applyGridVariants() {
+    tileEntries.forEach(function (entry) {
+      var variant = variantForMode(entry.logo, currentGridMode);
+      if (!variant) return;
+      entry.img.src = assetUrl(variant.file);
+      if (currentGridMode === "d") {
+        entry.cell.style.setProperty(
+          "--tile-cell-bg",
+          variantBackground(variant),
+        );
+      } else {
+        entry.cell.style.removeProperty("--tile-cell-bg");
+      }
     });
   }
 
   function renderGrid() {
     gridEl.innerHTML = "";
+    tileEntries = [];
     manifest.logos.forEach(function (logo, index) {
-      const original = logo.variants.find(function (v) {
-        return v.key === "original";
-      });
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
+      var variant = variantForMode(logo, currentGridMode);
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "logo-tile";
       btn.setAttribute("aria-label", "View logo " + logo.id);
       btn.style.setProperty("--ar", String(logo.aspectRatio));
+      btn.style.setProperty("--stagger", String(index * 40) + "ms");
 
-      const cell = document.createElement("div");
+      var cell = document.createElement("div");
       cell.className = "logo-tile__cell";
 
-      const optical = document.createElement("div");
+      var optical = document.createElement("div");
       optical.className = "logo-tile__optical";
 
-      const img = document.createElement("img");
+      var img = document.createElement("img");
       img.className = "logo-tile__mark";
-      img.src = assetUrl(original.file);
+      img.src = assetUrl(variant.file);
       img.alt = "";
       img.loading = index < 6 ? "eager" : "lazy";
       img.decoding = "async";
@@ -101,45 +199,61 @@
       cell.appendChild(optical);
       btn.appendChild(cell);
       btn.addEventListener("click", function () {
+        if (isClosing) return;
         lastOpenedTile = btn;
-        openViewer(logo);
+        openViewer(logo, btn);
       });
+
+      if (currentGridMode === "d") {
+        cell.style.setProperty("--tile-cell-bg", variantBackground(variant));
+      }
+
       li.appendChild(btn);
       gridEl.appendChild(li);
+      tileEntries.push({ btn: btn, cell: cell, img: img, logo: logo });
     });
   }
 
+  function revealChoreography() {
+    requestAnimationFrame(function () {
+      headerEl.classList.add("is-revealed");
+      gridEl.classList.add("is-revealed");
+    });
+    setTimeout(preloadAllVariants, 120);
+  }
+
   function updateIndicators() {
-    const dots = indicatorsEl.querySelectorAll(".logo-viewer__dot");
+    var dots = indicatorsEl.querySelectorAll(".logo-viewer__dot");
     dots.forEach(function (dot, i) {
       dot.classList.toggle("is-active", i === variantIndex);
       dot.setAttribute("aria-current", i === variantIndex ? "true" : "false");
     });
   }
 
-  function goVariant(nextIndex, fromUser) {
+  function goVariant(nextIndex, fromUser, transitionMs) {
     if (!openLogo) return;
+    if (fromUser) cancelPrecisionSpin();
+
     variantIndex = (nextIndex + 5) % 5;
-    const variant = openLogo.variants[variantIndex];
+    var variant = openLogo.variants[variantIndex];
+    var fade =
+      transitionMs != null ? transitionMs : spinActive ? 130 : 200;
 
     viewerEl.style.background = variantBackground(variant);
     viewerEl.setAttribute("data-ui-contrast", variant.uiContrast);
 
     layers.forEach(function (layer, i) {
+      layer.style.transitionDuration = fade + "ms";
       layer.classList.toggle("is-active", i === variantIndex);
     });
 
     updateIndicators();
-
-    if (fromUser) {
-      pauseAutoFromUser();
-    }
   }
 
   function buildViewerLayers(logo) {
     stageEl.innerHTML = "";
     layers = logo.variants.map(function (variant, i) {
-      const img = document.createElement("img");
+      var img = document.createElement("img");
       img.className = "logo-viewer__layer";
       img.src = assetUrl(variant.file);
       img.alt = "";
@@ -153,7 +267,7 @@
   function buildIndicators(logo) {
     indicatorsEl.innerHTML = "";
     logo.variants.forEach(function (variant, i) {
-      const btn = document.createElement("button");
+      var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "logo-viewer__dot";
       btn.setAttribute("aria-label", variant.label);
@@ -169,40 +283,113 @@
     });
   }
 
-  function openViewer(logo) {
+  function runIris(open, cx, cy, done) {
+    if (prefersReducedMotion) {
+      viewerEl.style.clipPath = open ? "none" : "";
+      done();
+      return;
+    }
+
+    var radius = maxIrisRadius(cx, cy);
+    viewerEl.classList.add("is-iris-animating");
+
+    if (open) {
+      viewerEl.style.clipPath = "circle(0px at " + cx + "px " + cy + "px)";
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          viewerEl.style.clipPath =
+            "circle(" + radius + "px at " + cx + "px " + cy + "px)";
+        });
+      });
+    } else {
+      viewerEl.style.clipPath =
+        "circle(" + radius + "px at " + cx + "px " + cy + "px)";
+      requestAnimationFrame(function () {
+        viewerEl.style.clipPath =
+          "circle(0px at " + cx + "px " + cy + "px)";
+      });
+    }
+
+    function onEnd(e) {
+      if (e.propertyName !== "clip-path") return;
+      viewerEl.removeEventListener("transitionend", onEnd);
+      viewerEl.classList.remove("is-iris-animating");
+      if (open) {
+        viewerEl.style.clipPath = "none";
+      }
+      done();
+    }
+
+    viewerEl.addEventListener("transitionend", onEnd);
+  }
+
+  function openViewer(logo, tileBtn) {
     savedScrollY = window.scrollY;
     openLogo = logo;
     variantIndex = 0;
-    userPausedAuto = false;
+    isClosing = false;
+    irisOrigin = getTileCenter(tileBtn);
 
-    preloadLogoVariants(logo);
     buildViewerLayers(logo);
     buildIndicators(logo);
     applyStageAspect(logo);
 
-    const first = logo.variants[0];
+    var first = logo.variants[0];
     viewerEl.style.background = variantBackground(first);
     viewerEl.setAttribute("data-ui-contrast", first.uiContrast);
 
     document.body.style.overflow = "hidden";
-    viewerEl.classList.add("is-open");
     viewerEl.setAttribute("aria-hidden", "false");
-    viewerEl.focus({ preventScroll: true });
 
-    startAutoTimer();
+    if (prefersReducedMotion) {
+      viewerEl.style.clipPath = "none";
+      viewerEl.classList.add("is-open");
+      goVariant(0, false, 200);
+      viewerEl.focus({ preventScroll: true });
+      return;
+    }
+
+    viewerEl.classList.add("is-open");
+    runIris(true, irisOrigin.cx, irisOrigin.cy, function () {
+      viewerEl.focus({ preventScroll: true });
+      startPrecisionSpin();
+    });
   }
 
-  function closeViewer() {
-    clearAutoTimer();
-    userPausedAuto = false;
+  function finishClose() {
+    cancelPrecisionSpin();
     viewerEl.classList.remove("is-open");
     viewerEl.setAttribute("aria-hidden", "true");
+    viewerEl.style.clipPath = "";
     document.body.style.overflow = "";
     openLogo = null;
+    isClosing = false;
     window.scrollTo(0, savedScrollY);
     if (lastOpenedTile) {
       lastOpenedTile.focus({ preventScroll: true });
     }
+  }
+
+  function closeViewer() {
+    if (isClosing || !viewerEl.classList.contains("is-open")) return;
+    isClosing = true;
+    cancelPrecisionSpin();
+
+    var cx = irisOrigin.cx;
+    var cy = irisOrigin.cy;
+    if (lastOpenedTile) {
+      var center = getTileCenter(lastOpenedTile);
+      cx = center.cx;
+      cy = center.cy;
+    }
+
+    if (prefersReducedMotion) {
+      finishClose();
+      return;
+    }
+
+    viewerEl.style.clipPath = "none";
+    runIris(false, cx, cy, finishClose);
   }
 
   closeBtn.addEventListener("click", closeViewer);
@@ -213,6 +400,14 @@
   nextNav.addEventListener("click", function () {
     goVariant(variantIndex + 1, true);
   });
+
+  viewerEl.addEventListener(
+    "pointerdown",
+    function () {
+      if (spinActive) cancelPrecisionSpin();
+    },
+    { capture: true },
+  );
 
   viewerEl.addEventListener(
     "touchstart",
@@ -228,8 +423,8 @@
     "touchend",
     function (e) {
       if (!openLogo || e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
       if (dx < 0) {
         goVariant(variantIndex + 1, true);
@@ -254,6 +449,12 @@
     }
   });
 
+  modeButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setGridMode(btn.getAttribute("data-mode"));
+    });
+  });
+
   fetch(MANIFEST_URL)
     .then(function (res) {
       if (!res.ok) throw new Error("manifest");
@@ -264,6 +465,7 @@
       document.getElementById("logo-index-loading").hidden = true;
       gridEl.hidden = false;
       renderGrid();
+      revealChoreography();
     })
     .catch(function () {
       document.getElementById("logo-index-loading").textContent =

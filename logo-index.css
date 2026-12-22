@@ -1,4 +1,4 @@
-/* Design By Ching — Logo Index sample (Swiss minimal) */
+/* Design By Ching — Logo Index kinetic specimen */
 
 *,
 *::before,
@@ -11,10 +11,14 @@ html {
 }
 
 body.logo-index-page {
+  --page-bg: #ffffff;
+  --page-ink: #111111;
+  --hairline: #eaeaea;
+  --cell-bg: #ffffff;
   margin: 0;
   min-height: 100dvh;
-  background: #ffffff;
-  color: #111111;
+  background: var(--page-bg);
+  color: var(--page-ink);
   font-family:
     system-ui,
     -apple-system,
@@ -24,6 +28,27 @@ body.logo-index-page {
     Arial,
     sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+body.logo-index-page[data-grid-mode="c"] {
+  --page-bg: #231f20;
+  --page-ink: #f4f4f4;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --cell-bg: #231f20;
+}
+
+body.logo-index-page[data-grid-mode="e"] {
+  --page-bg: #000000;
+  --page-ink: #f4f4f4;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --cell-bg: #000000;
+}
+
+body.logo-index-page[data-grid-mode="d"] {
+  --cell-bg: transparent;
 }
 
 .logo-index-shell {
@@ -31,26 +56,85 @@ body.logo-index-page {
   margin: 0 auto;
   padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px)
     clamp(80px, 10vw, 140px);
-  background: #ffffff;
+  background: var(--page-bg);
+  transition: background-color 240ms ease;
 }
 
 .logo-index-header {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  gap: 1.5rem;
   margin: 0 0 clamp(56px, 8vw, 112px);
   padding: 0;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-index-header.is-revealed {
+  opacity: 1;
 }
 
 .logo-index-wordmark {
   display: block;
-  height: clamp(22px, 2.2vw, 30px);
+  height: clamp(20px, 2vw, 26px);
   width: auto;
-  color: #111111;
+  flex-shrink: 0;
+  color: var(--page-ink);
+  transition: color 240ms ease;
 }
 
 .logo-index-wordmark path {
   fill: currentColor;
+}
+
+.logo-index-modes {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.logo-index-mode {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.55rem;
+  border: none;
+  background: transparent;
+  color: var(--page-ink);
+  font-family:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.4;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 200ms ease,
+    color 240ms ease;
+}
+
+.logo-index-mode:hover {
+  opacity: 0.72;
+}
+
+.logo-index-mode[aria-pressed="true"] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 1px;
+}
+
+.logo-index-mode:focus {
+  outline: none;
+}
+
+.logo-index-mode:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
 }
 
 .logo-index-main {
@@ -61,34 +145,34 @@ body.logo-index-page {
 .logo-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  row-gap: 48px;
-  column-gap: 24px;
+  gap: 1px;
   list-style: none;
   margin: 0;
   padding: 0;
+  background: var(--hairline);
+  transition: background-color 240ms ease;
+  opacity: 0;
+}
+
+.logo-grid.is-revealed {
+  opacity: 1;
 }
 
 @media (min-width: 640px) {
   .logo-grid {
     grid-template-columns: repeat(3, 1fr);
-    row-gap: 64px;
-    column-gap: 32px;
   }
 }
 
 @media (min-width: 1024px) {
   .logo-grid {
     grid-template-columns: repeat(4, 1fr);
-    row-gap: 72px;
-    column-gap: 40px;
   }
 }
 
 @media (min-width: 1440px) {
   .logo-grid {
     grid-template-columns: repeat(5, 1fr);
-    row-gap: 84px;
-    column-gap: 48px;
   }
 }
 
@@ -96,11 +180,20 @@ body.logo-index-page {
   margin: 0;
   padding: 0;
   border: none;
-  background: transparent;
+  background: var(--cell-bg);
   cursor: pointer;
   width: 100%;
+  opacity: 0;
+  transform: translateY(4px);
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease;
+}
+
+.logo-grid.is-revealed .logo-tile {
+  animation: logo-tile-in 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(280ms + var(--stagger, 0ms));
 }
 
 .logo-tile:hover,
@@ -108,9 +201,14 @@ body.logo-index-page {
   opacity: 0.65;
 }
 
+.logo-grid.is-revealed .logo-tile:hover,
+.logo-grid.is-revealed .logo-tile:focus-visible {
+  opacity: 0.65;
+}
+
 .logo-tile:focus-visible {
-  outline: 2px solid #111111;
-  outline-offset: 4px;
+  outline: 2px solid var(--page-ink);
+  outline-offset: -2px;
 }
 
 .logo-tile__cell {
@@ -119,13 +217,24 @@ body.logo-index-page {
   aspect-ratio: 4 / 3;
   width: 100%;
   container-type: size;
+  background: var(--tile-cell-bg, var(--cell-bg));
+  transition: background 240ms ease;
 }
 
 .logo-tile__optical {
+  --area-norm: 0.34;
   display: grid;
   place-items: center;
-  width: min(46cqw, calc(44cqh * var(--ar)));
-  height: min(44cqh, calc(46cqw / var(--ar)));
+  width: min(
+    46%,
+    calc(100% * sqrt(var(--area-norm) * var(--ar))),
+    calc(46cqw * sqrt(var(--area-norm) * var(--ar)))
+  );
+  height: min(
+    44%,
+    calc(100% * sqrt(var(--area-norm) / var(--ar))),
+    calc(44cqh * sqrt(var(--area-norm) / var(--ar)))
+  );
   max-width: 46%;
   max-height: 44%;
 }
@@ -146,6 +255,13 @@ body.logo-index-page {
   transform: scale(1.03);
 }
 
+@keyframes logo-tile-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Fullscreen viewer */
 .logo-viewer {
   position: fixed;
@@ -158,18 +274,20 @@ body.logo-index-page {
   align-items: center;
   justify-content: center;
   background: #ffffff;
-  transition:
-    background 200ms ease,
-    opacity 200ms ease;
-  opacity: 0;
+  clip-path: circle(0 at 50% 50%);
+  opacity: 1;
   visibility: hidden;
   pointer-events: none;
+  will-change: clip-path;
 }
 
 .logo-viewer.is-open {
-  opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+
+.logo-viewer.is-iris-animating {
+  transition: clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .logo-viewer:focus {
@@ -360,12 +478,30 @@ body.logo-index-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body.logo-index-page,
+  .logo-index-shell,
+  .logo-index-wordmark,
+  .logo-grid,
   .logo-tile,
   .logo-tile__mark,
+  .logo-tile__cell,
   .logo-viewer,
   .logo-viewer__layer,
   .logo-viewer__close,
-  .logo-viewer__dot {
+  .logo-viewer__dot,
+  .logo-index-header {
+    transition: none;
+    animation: none;
+  }
+
+  .logo-index-header,
+  .logo-grid,
+  .logo-grid.is-revealed .logo-tile {
+    opacity: 1;
+    transform: none;
+  }
+
+  .logo-viewer.is-iris-animating {
     transition: none;
   }
 }
