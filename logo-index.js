@@ -187,7 +187,7 @@
     document.body.style.overflow = "hidden";
     viewerEl.classList.add("is-open");
     viewerEl.setAttribute("aria-hidden", "false");
-    closeBtn.focus({ preventScroll: true });
+    viewerEl.focus({ preventScroll: true });
 
     startAutoTimer();
   }

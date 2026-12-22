@@ -172,6 +172,10 @@ body.logo-index-page {
   pointer-events: auto;
 }
 
+.logo-viewer:focus {
+  outline: none;
+}
+
 .logo-viewer__close {
   position: absolute;
   top: max(20px, env(safe-area-inset-top, 0px));
@@ -186,7 +190,7 @@ body.logo-index-page {
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.55;
+  opacity: 0.65;
   transition: opacity 200ms ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -195,16 +199,21 @@ body.logo-index-page {
   opacity: 1;
 }
 
+.logo-viewer__close:focus {
+  outline: none;
+}
+
 .logo-viewer__close:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
 }
 
 .logo-viewer__close svg {
   width: 18px;
   height: 18px;
   stroke: currentColor;
-  stroke-width: 1;
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
 }
 
 .logo-viewer[data-ui-contrast="dark"] .logo-viewer__close {
