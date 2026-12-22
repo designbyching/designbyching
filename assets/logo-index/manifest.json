@@ -1,0 +1,536 @@
+{
+  "wordmark": "dbc-logo.svg",
+  "defaultVariant": "original",
+  "logos": [
+    {
+      "id": "01",
+      "slug": "dbc-01",
+      "width": 218.6,
+      "height": 331.6,
+      "aspectRatio": 0.6592,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/01/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/01/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/01/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#333333",
+          "uiContrast": "light",
+          "file": "logos/01/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/01/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "slug": "dbc-02",
+      "width": 197.6,
+      "height": 292.6,
+      "aspectRatio": 0.6753,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/02/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/02/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/02/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#1a1a1a",
+          "uiContrast": "light",
+          "file": "logos/02/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/02/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "dbc-03",
+      "width": 533.6,
+      "height": 266.6,
+      "aspectRatio": 2.0015,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/03/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/03/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/03/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#006b32",
+          "uiContrast": "light",
+          "file": "logos/03/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/03/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "slug": "dbc-04",
+      "width": 529.2,
+      "height": 194.2,
+      "aspectRatio": 2.725,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/04/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/04/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/04/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#ca028a",
+          "uiContrast": "light",
+          "file": "logos/04/colour-bg.svg",
+          "bgCss": "linear-gradient(30deg, #f30080 0%, #ca028a 50%, #a01694 100%)"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/04/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "dbc-05",
+      "width": 542.2,
+      "height": 183.2,
+      "aspectRatio": 2.9596,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/05/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/05/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/05/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#171d46",
+          "uiContrast": "light",
+          "file": "logos/05/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/05/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "dbc-06",
+      "width": 542.2,
+      "height": 127.2,
+      "aspectRatio": 4.2626,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/06/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/06/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/06/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#2e1b46",
+          "uiContrast": "light",
+          "file": "logos/06/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/06/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "slug": "dbc-07",
+      "width": 555.2,
+      "height": 190.2,
+      "aspectRatio": 2.919,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/07/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/07/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/07/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#4b4cff",
+          "uiContrast": "light",
+          "file": "logos/07/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/07/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "slug": "dbc-08",
+      "width": 490.4,
+      "height": 263.4,
+      "aspectRatio": 1.8618,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/08/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/08/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/08/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#1a314b",
+          "uiContrast": "light",
+          "file": "logos/08/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/08/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "slug": "dbc-09",
+      "width": 509.8,
+      "height": 288.8,
+      "aspectRatio": 1.7652,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/09/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/09/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/09/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#121335",
+          "uiContrast": "light",
+          "file": "logos/09/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/09/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "slug": "dbc-10",
+      "width": 274.8,
+      "height": 361.8,
+      "aspectRatio": 0.7595,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/10/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/10/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/10/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#eaa400",
+          "uiContrast": "dark",
+          "file": "logos/10/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/10/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "slug": "dbc-11",
+      "width": 201.6,
+      "height": 344.6,
+      "aspectRatio": 0.585,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/11/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/11/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/11/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#8a946b",
+          "uiContrast": "light",
+          "file": "logos/11/colour-bg.svg",
+          "bgCss": "linear-gradient(45deg, #a48e4e 0%, #8a946b 50%, #6e9b86 100%)"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/11/dark-mode.svg"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "slug": "dbc-12",
+      "width": 529.2,
+      "height": 292.2,
+      "aspectRatio": 1.8111,
+      "variants": [
+        {
+          "key": "original",
+          "label": "Original",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/12/original.svg"
+        },
+        {
+          "key": "black-on-white",
+          "label": "Black on White",
+          "bgHex": "#ffffff",
+          "uiContrast": "dark",
+          "file": "logos/12/black-on-white.svg"
+        },
+        {
+          "key": "white-on-black",
+          "label": "White on Black",
+          "bgHex": "#231f20",
+          "uiContrast": "light",
+          "file": "logos/12/white-on-black.svg"
+        },
+        {
+          "key": "colour-bg",
+          "label": "Colour Background",
+          "bgHex": "#272266",
+          "uiContrast": "light",
+          "file": "logos/12/colour-bg.svg"
+        },
+        {
+          "key": "dark-mode",
+          "label": "Dark Mode",
+          "bgHex": "#000000",
+          "uiContrast": "light",
+          "file": "logos/12/dark-mode.svg"
+        }
+      ]
+    }
+  ]
+}
