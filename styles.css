@@ -21,13 +21,13 @@
   --shadow-button: 0 0 15px rgba(0, 0, 0, 0.3); /* Button hover */
 
   /* Font Settings */
-  --font-heading: "Lato", sans-serif;
-  --font-body: "Lato", sans-serif;
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
 
   /* Typography */
   --heading-size: 0.8rem;
   --heading-large: 1.25rem;
-  --text-size: 0.8rem;
+  --text-size: 1rem;
   --small-text-size: 0.7rem;
   --text-cards: 0.8rem;
   --text-normal: 0.9rem;
@@ -787,7 +787,7 @@ body.night-mode .testimonial-images-container:hover .testimonial-circle {
   font-family: var(--font-heading);
   font-size: var(--heading-size);
   color: var(--text-color);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   margin: 0 0 var(--space-sm);
@@ -843,7 +843,7 @@ body.night-mode .testimonial-images-container:hover .testimonial-circle {
   font-family: var(--font-heading);
   font-size: var(--heading-size);
   color: var(--text-color);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin: 0 0 var(--space-lg);
@@ -986,7 +986,7 @@ body.night-mode .testimonial-images-container:hover .testimonial-circle {
   font-family: var(--font-heading);
   font-size: var(--heading-size);
   color: var(--text-color);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   margin: 0 0 var(--space-sm);
@@ -1021,7 +1021,7 @@ h3 {
   font-family: var(--font-heading);
   font-size: var(--heading-size);
   color: var(--text-color);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   margin-top: var(--space-lg);
@@ -1031,7 +1031,7 @@ h3 {
 h1,
 h2,
 h3.bold {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Larger Heading Style */
@@ -1072,7 +1072,7 @@ p.text-normal {
 }
 
 p.bold {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .small-text {
@@ -2161,7 +2161,7 @@ body.night-mode .process-icon {
   font-family: var(--font-heading);
   font-size: var(--heading-size);
   color: var(--text-color);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
@@ -2606,7 +2606,7 @@ html {
   font-family: var(--font-heading);
   font-size: var(--small-text-size); /* 0.7rem */
   color: var(--text-color);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
